@@ -1855,6 +1855,235 @@ p_1=p_2=p_3=p_4=p_5=\frac1{10},\qquad p_6=\frac12.
 </div>
 </div>
 
+<div class="teorema-box" id="principio-inclusion-exclusion">
+  <h1 class="number-title-practica">Teorema</h1>
+  <p><strong>Principio de inclusión-exclusión.</strong></p>
+
+  <p>
+    Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad.
+    Para todo $n\geq1$ y cualesquiera eventos
+    $A_1,\ldots,A_n\in\mathcal{F}$, se cumple que
+  </p>
+
+  <div style="overflow-x: auto;">
+    \[
+      \begin{aligned}
+        \mathbb{P}\!\left(\bigcup_{i=1}^{n}A_i\right)
+        &amp;=
+        \sum_{i=1}^{n}\mathbb{P}(A_i)
+        -
+        \sum_{1\leq i&lt;j\leq n}
+        \mathbb{P}(A_i\cap A_j)\\
+        &amp;\quad+
+        \sum_{1\leq i&lt;j&lt;k\leq n}
+        \mathbb{P}(A_i\cap A_j\cap A_k)\\
+        &amp;\quad-\cdots+
+        (-1)^{n+1}
+        \mathbb{P}(A_1\cap A_2\cap\cdots\cap A_n).
+      \end{aligned}
+    \]
+  </div>
+
+  <p>
+    Se suman las probabilidades individuales, se restan las
+    intersecciones de dos eventos, se suman las intersecciones
+    de tres y se continúa alternando los signos hasta la
+    intersección de todos los eventos.
+    Cada elección de índices se considera una sola vez.
+  </p>
+
+  <button class="respButton" type="button"
+          aria-controls="demostracion-principio-inclusion-exclusion">
+    Demostración por inducción
+  </button>
+
+  <div class="resp-box" id="demostracion-principio-inclusion-exclusion">
+    <p>
+      Procederemos por inducción sobre el número de eventos.
+      Para $n=1$, la igualdad es inmediata.
+      Para $n=2$, se obtiene la regla de la adición para dos eventos:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \mathbb{P}(A_1\cup A_2)
+        =
+        \mathbb{P}(A_1)+\mathbb{P}(A_2)
+        -\mathbb{P}(A_1\cap A_2).
+      \]
+    </div>
+
+    <p>
+      Supongamos ahora que la fórmula es válida para cualquier
+      colección de $n-1$ eventos, con $n\geq3$.
+      Consideremos los eventos $A_1,\ldots,A_n$ y definamos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        A=\bigcup_{i=1}^{n-1}A_i,
+        \qquad
+        B=A_n.
+      \]
+    </div>
+
+    <p>
+      Por distributividad,
+      $A\cap B=\bigcup_{i=1}^{n-1}(A_i\cap A_n)$.
+      Aplicamos la regla de la adición a $A$ y $B$, y utilizamos
+      la hipótesis de inducción para desarrollar $\mathbb{P}(A)$:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \mathbb{P}\!\left(\bigcup_{i=1}^{n}A_i\right)
+          &amp;=\mathbb{P}(A\cup B)\\
+          &amp;=\mathbb{P}(A)+\mathbb{P}(B)-\mathbb{P}(A\cap B)\\
+          &amp;=\sum_{i=1}^{n-1}\mathbb{P}(A_i)
+          -\sum_{1\leq i&lt;j\leq n-1}
+          \mathbb{P}(A_i\cap A_j)\\
+          &amp;\quad+\cdots+
+          (-1)^n
+          \mathbb{P}(A_1\cap\cdots\cap A_{n-1})\\
+          &amp;\quad+\mathbb{P}(A_n)
+          -\mathbb{P}\!\left(
+            \bigcup_{i=1}^{n-1}(A_i\cap A_n)
+          \right).
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Los $n-1$ conjuntos $A_i\cap A_n$ también son eventos.
+      Por tanto, podemos aplicarles la hipótesis de inducción.
+      Las intersecciones que aparecen se simplifican usando,
+      por ejemplo,
+      $(A_i\cap A_n)\cap(A_j\cap A_n)=A_i\cap A_j\cap A_n$.
+      Así,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \mathbb{P}\!\left(
+            \bigcup_{i=1}^{n-1}(A_i\cap A_n)
+          \right)
+          &amp;=
+          \sum_{i=1}^{n-1}\mathbb{P}(A_i\cap A_n)\\
+          &amp;\quad-
+          \sum_{1\leq i&lt;j\leq n-1}
+          \mathbb{P}(A_i\cap A_j\cap A_n)\\
+          &amp;\quad+\cdots+
+          (-1)^n\mathbb{P}(A_1\cap\cdots\cap A_n).
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Sustituimos este desarrollo en la expresión anterior.
+      Como aparece precedido por un signo menos,
+      <strong>todos sus términos cambian de signo</strong>.
+      Luego agrupamos los términos según el número de eventos
+      que intervienen en cada intersección.
+    </p>
+
+    <p>
+      Las probabilidades individuales forman
+      $\sum_{i=1}^{n}\mathbb{P}(A_i)$.
+      Las intersecciones de dos eventos se agrupan mediante
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          &amp;\sum_{1\leq i&lt;j\leq n-1}
+          \mathbb{P}(A_i\cap A_j)
+          +\sum_{i=1}^{n-1}\mathbb{P}(A_i\cap A_n)\\
+          &amp;\qquad=
+          \sum_{1\leq i&lt;j\leq n}
+          \mathbb{P}(A_i\cap A_j).
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      La primera suma contiene las parejas de índices que no
+      incluyen a $n$; la segunda contiene las que sí lo incluyen.
+      En la expresión de la probabilidad de la unión,
+      ambos grupos aparecen con signo negativo.
+    </p>
+
+    <p>
+      De la misma manera, las intersecciones de tres eventos
+      se agrupan como
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          &amp;\sum_{1\leq i&lt;j&lt;k\leq n-1}
+          \mathbb{P}(A_i\cap A_j\cap A_k)
+          +\sum_{1\leq i&lt;j\leq n-1}
+          \mathbb{P}(A_i\cap A_j\cap A_n)\\
+          &amp;\qquad=
+          \sum_{1\leq i&lt;j&lt;k\leq n}
+          \mathbb{P}(A_i\cap A_j\cap A_k),
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      y ambos grupos aparecen con signo positivo.
+      Una suma sin términos se interpreta como $0$.
+    </p>
+
+    <p>
+      El mismo razonamiento se aplica a las intersecciones
+      de cualquier número de eventos: las que no incluyen
+      a $A_n$ proceden del desarrollo de $\mathbb{P}(A)$;
+      las que sí lo incluyen proceden del desarrollo que
+      acabamos de restar. En este segundo grupo, agregar
+      $A_n$ aumenta en uno el número de eventos de la
+      intersección y el signo menos exterior cambia el signo,
+      como exige la alternancia de la fórmula.
+    </p>
+
+    <p>
+      En particular, el término correspondiente a la
+      intersección de los $n$ eventos queda multiplicado por
+      $-(-1)^n=(-1)^{n+1}$.
+      Al reunir todos los términos obtenemos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \mathbb{P}\!\left(\bigcup_{i=1}^{n}A_i\right)
+          &amp;=
+          \sum_{i=1}^{n}\mathbb{P}(A_i)
+          -
+          \sum_{1\leq i&lt;j\leq n}
+          \mathbb{P}(A_i\cap A_j)\\
+          &amp;\quad+
+          \sum_{1\leq i&lt;j&lt;k\leq n}
+          \mathbb{P}(A_i\cap A_j\cap A_k)\\
+          &amp;\quad-\cdots+
+          (-1)^{n+1}
+          \mathbb{P}(A_1\cap A_2\cap\cdots\cap A_n).
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Esto demuestra el paso inductivo.
+      Por inducción matemática, la fórmula es válida
+      para todo $n\geq1$. $\square$
+    </p>
+  </div>
+</div>
+
+
 <div class="teorema-box">
 <h1 class="number-title-practica">Teorema</h1><p><b>Subaditividad numerable o desigualdad de Boole.</b></p>
 <p>Para cualquier sucesión de eventos $(A_n)_{n\geq1}$,</p>
