@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probabilidad I | Notas de fundamentos</title>
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    window.MathJax = {
+      tex: {
+        macros: {
+          sen: "\\operatorname{sen}",
+          seg: ["\\overrightarrow{#1}", 1],
+          id: "\\operatorname{id}"
+        },
+        tags: "ams",
+        inlineMath: [["$", "$"], ["\\(", "\\)"]]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="../main.js"></script>
+  <style>
+    body.fondo-body { counter-reset: temaCounter 1 sectionCounter; }
+    h1.tema-number-title-practica { counter-reset: sectionCounter 0; }
+    h1.number-title-practica { counter-reset: subsectionCounter; }
+  </style>
+</head>
+<body class="fondo-body">
+  <header class="main-header">
+    <div class="logo_superior_umar">
+      <a href="https://www.umar.mx" target="_blank" rel="noopener"><img src="../Imagenes/umar_logo_hd.webp" alt="Universidad del Mar" style="width:110%;height:auto;"></a>
+    </div>
+    <div class="contenedor_titulo">
+      <div class="title">Probabilidad I</div>
+      <div class="subtitle">Universidad del Mar, campus Huatulco</div>
+      <div class="subsubtitle">Licenciatura en Actuaría</div>
+    </div>
+    <div class="logo_superior_umar">
+      <a href="https://www.umar.mx" target="_blank" rel="noopener"><img src="../Imagenes/umar_logo_hd.webp" alt="Universidad del Mar" style="width:110%;height:auto;"></a>
+    </div>
+  </header>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <ul>
+      <li><a href="https://pjhh-umar.github.io/ProbabilidadUNO/Home.html">Inicio</a></li>
+      <li><a href="https://pjhh-umar.github.io/ProbabilidadUNO/Informacion_General.html">Información</a></li>
+      <li><a href="https://pjhh-umar.github.io/ProbabilidadUNO/Ejercicios.html">Ejercicios</a></li>
+      <li><a href="https://pjhh-umar.github.io/ProbabilidadUNO/Links.html">Links</a></li>
+    </ul>
+  </nav>
+  <main id="notas-probabilidad">
+
+
+<article id="fundamentos">
+
+<h1 class="page-title">Fenómeno aleatorio, espacio muestral y eventos</h1>
+
+<h1 class="page-subtitle">Fenómeno aleatorio</h1>
+
+<div class="definicion-box" id="experimento-aleatorio">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Fenómeno o experimento aleatorio.</strong></p>
+<p>Un <strong>experimento aleatorio</strong> es un procedimiento o fenómeno cuyo resultado no se puede predecir con certeza antes de realizarlo, con la información y bajo las condiciones del modelo considerado.</p>
+</div>
+
+<div class="ejemplo-box">
+<h1 class="number-title-practica">Ejemplo</h1>
+<p><strong>Lanzamiento de una moneda.</strong></p>
+<p>Antes de lanzar una moneda no sabemos con certeza qué cara quedará hacia arriba. Al concluir el lanzamiento observamos uno de los resultados considerados en el modelo. Por ello, el lanzamiento puede modelarse como un experimento aleatorio.</p>
+</div>
+
+<h1 class="page-subtitle">Espacio muestral</h1>
+
+<div class="definicion-box" id="espacio-muestral">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Espacio muestral y resultados elementales.</strong></p>
+<p>El <strong>espacio muestral</strong>, denotado por $\Omega$, es el conjunto no vacío de todos los resultados posibles del experimento considerado. Cada elemento $\omega\in\Omega$ se llama <strong>resultado elemental</strong>.</p><p>El espacio muestral depende de qué información decidamos registrar. Por ejemplo, al lanzar dos dados podemos registrar el par ordenado de caras o únicamente su suma; estos registros dan lugar a espacios muestrales distintos.</p>
+</div>
+
+<h1 class="page-subtitle">Eventos y operaciones de conjuntos</h1>
+
+<div class="definicion-box" id="eventos">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Eventos y ocurrencia.</strong></p>
+<p>Un <strong>evento</strong> o <strong>suceso</strong> se representa mediante un subconjunto $A\subseteq\Omega$. Si el resultado observado es $\omega$, decimos que <strong>ocurre $A$</strong> cuando $\omega\in A$, y que <strong>no ocurre $A$</strong> cuando $\omega\notin A$.</p><p>Un evento es <strong>simple</strong> si contiene un solo resultado y <strong>compuesto</strong> si contiene dos o más. El conjunto $\emptyset$ representa el <strong>evento imposible</strong> y $\Omega$ el <strong>evento seguro</strong>.</p><p>En la formulación general elegiremos una familia $\mathcal F$ de subconjuntos admisibles: los <strong>eventos del modelo</strong> serán precisamente sus elementos. Hasta fijarla, las operaciones y los límites se estudian como operaciones sobre subconjuntos de $\Omega$. Un conjunto de un solo elemento será un evento simple del modelo cuando pertenezca a $\mathcal F$.</p>
+</div>
+
+<div class="notacion-box"><h2 class="title-notacion">Notación</h2><ul><li>$\omega\in\Omega$ indica un resultado; $A\subseteq\Omega$, un conjunto de resultados.</li><li>$\mathcal P(\Omega)=\{A:A\subseteq\Omega\}$ es el <strong>conjunto potencia</strong>.</li><li>$\mathcal F\subseteq\mathcal P(\Omega)$ indica una familia de subconjuntos; $A\in\mathcal F$ significa que $A$ es uno de sus elementos.</li><li>$\mathbb N=\{1,2,\ldots\}$ y $\mathbb N_0=\{0,1,2,\ldots\}$.</li></ul><p>Los complementos se toman respecto del conjunto ambiente indicado. En el espacio muestral escribimos $A^c=\Omega\setminus A$.</p><p>Usaremos «a lo sumo numerable» para incluir conjuntos finitos e infinitos numerables. Las operaciones numerables comprenden también las finitas, completando con el vacío o con el conjunto ambiente según corresponda.</p></div>
+
+<div class="definicion-box">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Operaciones entre eventos.</strong></p>
+<p>Para $A,B\subseteq\Omega$, las operaciones básicas y su interpretación son:</p>
+<div style="overflow-x:auto;"><table>
+<thead><tr><th scope="col">Conjunto</th><th scope="col">Ocurrencia</th></tr></thead>
+<tbody>
+<tr><td>$A^c=\Omega\setminus A$</td><td>No ocurre $A$.</td></tr>
+<tr><td>$A\cup B$</td><td>Ocurre al menos uno de los dos.</td></tr>
+<tr><td>$A\cap B$</td><td>Ocurren ambos.</td></tr>
+<tr><td>$A\setminus B=A\cap B^c$</td><td>Ocurre $A$ y no ocurre $B$.</td></tr>
+<tr><td>$A\triangle B=(A\setminus B)\cup(B\setminus A)$</td><td>Ocurre exactamente uno de los dos.</td></tr>
+</tbody></table></div>
+<p>Los conjuntos $A$ y $B$ son <strong>disjuntos</strong> o <strong>ajenos</strong> si $A\cap B=\emptyset$. Una familia es <strong>disjunta dos a dos</strong> si $A_i\cap A_j=\emptyset$ siempre que $i\neq j$.</p>
+<p>Las leyes de De Morgan, que utilizaremos también para familias numerables, establecen</p><div style="overflow-x:auto;">\[
+\left(\bigcup_{n\geq1}A_n\right)^c=\bigcap_{n\geq1}A_n^c,
+\qquad
+\left(\bigcap_{n\geq1}A_n\right)^c=\bigcup_{n\geq1}A_n^c.
+\]</div>
+</div>
+
+<div class="nota-box"><h2>Objetivo</h2><p>Para cuantificar la incertidumbre elegiremos primero qué conjuntos serán eventos medibles y después les asignaremos probabilidades entre $0$ y $1$. La estructura de conjuntos y la asignación numérica cumplen funciones distintas. Más adelante veremos que un evento no vacío puede tener probabilidad cero y un evento distinto de $\Omega$ puede tener probabilidad uno.</p></div>
+
+</article>
+
+<article id="sucesiones-eventos">
+
+<h1 class="page-title">Sucesiones de eventos y límites de conjuntos</h1>
+
+<div class="nota-box">
+  <h2>Introducción</h2>
+  <p>Al estudiar un fenómeno durante varios periodos, cada periodo puede tener asociado un evento. Por ejemplo, que una cartera presente alguna reclamación durante el año $n$.</p>
+  <p>Esto conduce a preguntas distintas: que haya una reclamación al menos una vez, que la haya todos los años, que ocurra en una cantidad infinita de años o que ocurra todos los años a partir de cierto momento.</p>
+  <p>Para describir estas situaciones necesitamos estudiar <b>sucesiones de eventos</b>, sus uniones e intersecciones y los conjuntos que representan su comportamiento a largo plazo.</p>
+</div>
+
+<div class="definicion-box" id="se-definicion">
+  <h1 class="number-title-practica">Definición</h1>
+  <p><b>Sucesión de conjuntos o de eventos.</b></p>
+  <p>Sea $\Omega$ un conjunto no vacío. Una <b>sucesión de subconjuntos de $\Omega$</b> es una función que a cada $n\in\mathbb{N}=\{1,2,\ldots\}$ le asigna un conjunto $A_n\subseteq\Omega$. Se denota por</p>
+  <div style="overflow-x: auto;">
+  \[
+    (A_n)_{n\geq1}=(A_1,A_2,A_3,\ldots).
+  \]
+</div>
+  <p>Cuando estos conjuntos representan eventos de un experimento, hablamos de una <b>sucesión de eventos</b>. Todos ellos se consideran dentro del mismo espacio muestral $\Omega$.</p>
+</div>
+
+<div class="notacion-box">
+  <h2 class="title-notacion">Notación</h2>
+  <ul>
+    <li>$n$ es el índice que identifica el término de la sucesión.</li>
+    <li>$A_n$ es el evento correspondiente al índice $n$.</li>
+    <li>$\omega\in\Omega$ es un resultado del experimento.</li>
+    <li>La expresión $\omega\in A_n$ significa que, para ese resultado, ocurre el evento $A_n$.</li>
+  </ul>
+  <p>Los eventos de una sucesión pueden repetirse. Por ejemplo, la sucesión constante $A_n=A$ para todo $n$ es una sucesión de eventos.</p>
+</div>
+
+<div class="ejemplo-box" id="se-historias">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Un registro de reclamaciones a lo largo del tiempo.</b></p>
+  <p>Consideremos un modelo idealizado que registra, año tras año, si una cartera presenta alguna reclamación. Un resultado completo es una sucesión</p>
+  <div style="overflow-x: auto;">
+  \[
+    \omega=(\omega_1,\omega_2,\ldots),\qquad
+    \omega_n\in\{0,1\},
+  \]
+</div>
+  <p>donde $\omega_n=1$ indica que hubo alguna reclamación en el año $n$ y $\omega_n=0$ indica que no la hubo. Tomamos como $\Omega$ el conjunto de todas estas sucesiones y definimos</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n=\{\omega\in\Omega:\omega_n=1\}.
+  \]
+</div>
+  <p>El resultado $\omega$ contiene la historia completa; el evento $A_n$ examina la posición $n$ de esa historia.</p>
+  <p>Por ejemplo, la historia $(1,0,1,0,1,0,\ldots)$ presenta reclamaciones en todos los años impares, mientras que $(0,0,1,1,1,\ldots)$ las presenta todos los años a partir del tercero. Los límites de eventos permitirán expresar esta diferencia mediante conjuntos.</p>
+</div>
+
+<div class="definicion-box">
+  <h1 class="number-title-practica">Definición</h1>
+  <p><b>Unión e intersección de una sucesión de eventos.</b></p>
+  <div style="overflow-x: auto;">
+  \[
+    \begin{aligned}
+      \bigcup_{n=1}^{\infty}A_n
+      &amp;=\{\omega\in\Omega:\exists n\geq1,\ \omega\in A_n\},\\
+      \bigcap_{n=1}^{\infty}A_n
+      &amp;=\{\omega\in\Omega:\forall n\geq1,\ \omega\in A_n\}.
+    \end{aligned}
+  \]
+</div>
+  <p>La unión representa que <b>ocurre al menos uno</b> de los eventos. La intersección representa que <b>ocurren todos</b>.</p>
+  <p>Si los eventos están asociados a periodos, esto corresponde a «ocurre al menos una vez» y «ocurre en todos los periodos», respectivamente.</p>
+</div>
+
+<h1 class="page-subtitle">Sucesiones crecientes y decrecientes</h1>
+
+<div class="definicion-box" id="se-monotonas">
+  <h1 class="number-title-practica">Definición</h1>
+  <p>Una sucesión $(A_n)_{n\geq1}$ es <b>creciente</b> si</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n\subseteq A_{n+1}\quad\text{para todo }n\geq1.
+  \]
+</div>
+  <p>Es <b>decreciente</b> si</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_{n+1}\subseteq A_n\quad\text{para todo }n\geq1.
+  \]
+</div>
+  <p>Se dice que la sucesión es <b>monótona</b> cuando es creciente o decreciente. Las inclusiones pueden ser igualdades; una sucesión constante es creciente y decreciente a la vez.</p>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p>En una sucesión creciente, cuando un resultado entra en algún $A_n$, permanece en todos los términos posteriores. En una sucesión decreciente, cuando un resultado deja de pertenecer a algún $A_n$, tampoco pertenece a los términos posteriores.</p>
+  <p>Estas afirmaciones se refieren a la pertenencia de cada resultado a los conjuntos, mediante las inclusiones indicadas.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Conjuntos que crecen y conjuntos que se desplazan hacia la derecha.</b></p>
+  <p>En $\Omega=\mathbb{N}_0=\{0,1,2,\ldots\}$, consideremos</p>
+  <div style="overflow-x: auto;">
+  \[
+    C_n=\{0,1,\ldots,n\},\qquad
+    D_n=\{n,n+1,n+2,\ldots\}.
+  \]
+</div>
+  <p>La sucesión $(C_n)$ es creciente: cada término incorpora un número nuevo. Además,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \bigcup_{n=1}^{\infty}C_n=\mathbb{N}_0.
+  \]
+</div>
+  <p>La sucesión $(D_n)$ es decreciente: en cada paso se elimina su menor elemento. Para cualquier $k\in\mathbb{N}_0$, al tomar $n&gt;k$ se tiene $k\notin D_n$, por lo que</p>
+  <div style="overflow-x: auto;">
+  \[
+    \bigcap_{n=1}^{\infty}D_n=\emptyset.
+  \]
+</div>
+  <p>Cada $D_n$ es infinito y no vacío, aunque su intersección sea vacía.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>El papel de los extremos de los intervalos.</b></p>
+  <p>En $\Omega=[0,1]$, las sucesiones</p>
+  <div style="overflow-x: auto;">
+  \[
+    B_n=\left[0,\frac{1}{n}\right],\qquad
+    E_n=\left(0,\frac{1}{n}\right]
+  \]
+</div>
+  <p>son decrecientes. Sin embargo,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \bigcap_{n=1}^{\infty}B_n=\{0\},\qquad
+    \bigcap_{n=1}^{\infty}E_n=\emptyset.
+  \]
+</div>
+  <p>Todo punto $x&gt;0$ queda fuera de ambos intervalos cuando $n$ es suficientemente grande. El punto $0$ pertenece a todos los $B_n$ y a ninguno de los $E_n$.</p>
+</div>
+
+<h1 class="page-subtitle">Cómo describir lo que ocurre a largo plazo</h1>
+
+<div class="definicion-box">
+  <h1 class="number-title-practica">Definición</h1>
+  <p><b>Eventos construidos a partir de un índice.</b></p>
+  <p>Para cada $m\geq1$, definimos</p>
+  <div style="overflow-x: auto;">
+  \[
+    V_m=\bigcap_{n=m}^{\infty}A_n,\qquad
+    U_m=\bigcup_{n=m}^{\infty}A_n.
+  \]
+</div>
+  <ul>
+    <li>$\omega\in V_m$ significa que ocurren todos los eventos desde el índice $m$ en adelante.</li>
+    <li>$\omega\in U_m$ significa que ocurre algún evento cuyo índice es al menos $m$.</li>
+  </ul>
+  <p>Cuando aumenta $m$, en la intersección se exigen menos condiciones y en la unión se consideran menos oportunidades. Por ello,</p>
+  <div style="overflow-x: auto;">
+  \[
+    V_m\subseteq V_{m+1},\qquad
+    U_{m+1}\subseteq U_m.
+  \]
+</div>
+</div>
+
+<div class="definicion-box" id="se-limites">
+  <h1 class="number-title-practica">Definición</h1>
+  <p><b>Límite inferior y límite superior de una sucesión de eventos.</b></p>
+  <p>Para una sucesión $(A_n)_{n\geq1}$ de subconjuntos de $\Omega$, se definen</p>
+  <div style="overflow-x: auto;">
+  \[
+    \begin{aligned}
+      \liminf_{n\to\infty}A_n
+      &amp;=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n
+       =\bigcup_{m=1}^{\infty}V_m,\\
+      \limsup_{n\to\infty}A_n
+      &amp;=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_n
+       =\bigcap_{m=1}^{\infty}U_m.
+    \end{aligned}
+  \]
+</div>
+  <p>Ambos límites son conjuntos de resultados de $\Omega$. Están definidos para toda sucesión de conjuntos, aunque sean distintos entre sí.</p>
+</div>
+
+<div class="teorema-box" id="se-interpretacion">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Interpretación mediante pertenencia y cuantificadores.</b></p>
+  <ol>
+    <li><p>Un resultado $\omega$ pertenece al límite inferior si y solo si pertenece a todos los $A_n$ a partir de cierto índice:</p>
+      <div style="overflow-x: auto;">
+  \[
+        \omega\in\liminf_{n\to\infty}A_n
+        \iff\exists m\geq1\ \forall n\geq m:\ \omega\in A_n.
+      \]
+</div>
+      <p>Es decir, $A_n$ ocurre <b>para todos los índices salvo, posiblemente, una cantidad finita</b>.</p>
+    </li>
+    <li><p>Un resultado $\omega$ pertenece al límite superior si y solo si pertenece a $A_n$ para una cantidad infinita de índices:</p>
+      <div style="overflow-x: auto;">
+  \[
+        \omega\in\limsup_{n\to\infty}A_n
+        \iff\forall m\geq1\ \exists n\geq m:\ \omega\in A_n.
+      \]
+</div>
+      <p>Es decir, $A_n$ ocurre <b>infinitas veces</b>.</p>
+    </li>
+  </ol>
+  <button aria-controls="respuesta-001" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-001" class="resp-box">
+    <p>Pertenecer a la unión $\bigcup_m V_m$ significa pertenecer a algún $V_m$. A su vez, pertenecer a $V_m$ exige pertenecer a todos los $A_n$ con $n\geq m$. Esto prueba la primera equivalencia.</p>
+    <p>Pertenecer a la intersección $\bigcap_m U_m$ significa pertenecer a cada $U_m$. Para cada $m$, esto exige que exista $n\geq m$ con $\omega\in A_n$.</p>
+    <p>Un conjunto de índices naturales es infinito si y solo si contiene índices arbitrariamente grandes. En efecto, si hubiera solamente una cantidad finita de índices de pertenencia, podríamos elegir $m$ mayor que todos ellos. Recíprocamente, si después de algún $m$ no hubiera pertenencias, todos los índices posibles estarían entre $1$ y $m-1$.</p>
+  </div>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Infinitas veces y a partir de cierto momento.</b></p>
+  <p>En la historia $(1,0,1,0,1,0,\ldots)$, los eventos $A_n$ ocurren infinitas veces y también dejan de ocurrir infinitas veces. En la historia $(0,0,1,1,1,\ldots)$, todos los eventos ocurren a partir del tercer índice.</p>
+  <p>Por ello, pertenecer al límite inferior implica pertenecer al límite superior; la primera condición exige más que la segunda.</p>
+</div>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Relación entre unión, intersección y conjuntos límite.</b></p>
+  <div style="overflow-x: auto;">
+  \[
+    \bigcap_{n=1}^{\infty}A_n
+    \subseteq\liminf_{n\to\infty}A_n
+    \subseteq\limsup_{n\to\infty}A_n
+    \subseteq\bigcup_{n=1}^{\infty}A_n.
+  \]
+</div>
+  <button aria-controls="respuesta-002" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-002" class="resp-box">
+    <p>Si $\omega$ pertenece a todos los $A_n$, pertenece a todos a partir del índice $1$, por lo que pertenece al límite inferior.</p>
+    <p>Si pertenece a todos a partir de algún índice, pertenece a una cantidad infinita de ellos y, por tanto, al límite superior.</p>
+    <p>Si pertenece a una cantidad infinita de los $A_n$, pertenece al menos a uno, lo que significa que pertenece a su unión.</p>
+  </div>
+</div>
+
+<div class="ejemplo-box" id="se-patrones">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Comparación de cinco historias.</b></p>
+  <p>Retomemos el modelo de reclamaciones. Consideremos las historias que tienen unos: en ningún año; solamente en los años $1$ y $3$; en todos los años impares; en todos los años desde el tercero; y en todos los años.</p>
+  <figure class="imagen-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 222" width="100%" style="max-width: 520px; height: auto; display: block; margin: auto;" role="img" aria-labelledby="se-patrones-titulo se-patrones-descripcion">
+<title id="se-patrones-titulo">Cinco patrones de ocurrencia de eventos</title>
+<desc id="se-patrones-descripcion">Un uno indica que ocurre el evento del año de la columna. Las filas representan: ningún año; solamente los años uno y tres; todos los impares; todos desde el tercero; y todos los años.</desc>
+<g font-family="Georgia,serif" font-size="15" fill="#243247">
+<text x="8" y="20">Año</text>
+<text x="130" y="20" text-anchor="middle">1</text>
+<text x="160" y="20" text-anchor="middle">2</text>
+<text x="190" y="20" text-anchor="middle">3</text>
+<text x="220" y="20" text-anchor="middle">4</text>
+<text x="250" y="20" text-anchor="middle">5</text>
+<text x="280" y="20" text-anchor="middle">6</text>
+<text x="322" y="20">…</text></g>
+<text x="8" y="54" font-family="Georgia,serif" font-size="15" fill="#243247">Ninguno</text>
+<rect x="119" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="130" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="149" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="160" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="179" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="190" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="209" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="220" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="239" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="250" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="269" y="36" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="280" y="54" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<text x="322" y="54" font-size="18" fill="#243247">…</text>
+<text x="8" y="89" font-family="Georgia,serif" font-size="15" fill="#243247">Solo 1 y 3</text>
+<rect x="119" y="71" width="22" height="26" rx="4" fill="#315b87" />
+<text x="130" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="149" y="71" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="160" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="179" y="71" width="22" height="26" rx="4" fill="#315b87" />
+<text x="190" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="209" y="71" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="220" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="239" y="71" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="250" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="269" y="71" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="280" y="89" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<text x="322" y="89" font-size="18" fill="#243247">…</text>
+<text x="8" y="124" font-family="Georgia,serif" font-size="15" fill="#243247">Impares</text>
+<rect x="119" y="106" width="22" height="26" rx="4" fill="#315b87" />
+<text x="130" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="149" y="106" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="160" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="179" y="106" width="22" height="26" rx="4" fill="#315b87" />
+<text x="190" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="209" y="106" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="220" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="239" y="106" width="22" height="26" rx="4" fill="#315b87" />
+<text x="250" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="269" y="106" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="280" y="124" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<text x="322" y="124" font-size="18" fill="#243247">…</text>
+<text x="8" y="159" font-family="Georgia,serif" font-size="15" fill="#243247">Desde 3</text>
+<rect x="119" y="141" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="130" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="149" y="141" width="22" height="26" rx="4" fill="#e4ebf1" />
+<text x="160" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4e6174">0</text>
+<rect x="179" y="141" width="22" height="26" rx="4" fill="#315b87" />
+<text x="190" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="209" y="141" width="22" height="26" rx="4" fill="#315b87" />
+<text x="220" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="239" y="141" width="22" height="26" rx="4" fill="#315b87" />
+<text x="250" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="269" y="141" width="22" height="26" rx="4" fill="#315b87" />
+<text x="280" y="159" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<text x="322" y="159" font-size="18" fill="#243247">…</text>
+<text x="8" y="194" font-family="Georgia,serif" font-size="15" fill="#243247">Siempre</text>
+<rect x="119" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="130" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="149" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="160" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="179" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="190" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="209" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="220" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="239" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="250" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<rect x="269" y="176" width="22" height="26" rx="4" fill="#315b87" />
+<text x="280" y="194" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#ffffff">1</text>
+<text x="322" y="194" font-size="18" fill="#243247">…</text>
+</svg>
+    <figcaption>Se muestran los primeros seis años. Cada fila continúa de acuerdo con el patrón descrito.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Ningún año:</b> no pertenece a la unión de los eventos.</li>
+    <li><b>Solo los años $1$ y $3$:</b> pertenece a la unión, pero no al límite superior.</li>
+    <li><b>Todos los años impares:</b> pertenece al límite superior, pero no al límite inferior.</li>
+    <li><b>Todos desde el tercero:</b> pertenece al límite inferior, pero no a la intersección de todos los eventos.</li>
+    <li><b>Todos los años:</b> pertenece a la intersección de todos los eventos.</li>
+  </ol>
+  <p>Estas historias muestran que cada una de las inclusiones de la proposición anterior puede ser estricta, incluso dentro de un mismo modelo.</p>
+</div>
+
+<h1 class="page-subtitle">Propiedades de los conjuntos límite</h1>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Complementos de los conjuntos límite.</b></p>
+  <p>Tomando todos los complementos respecto de $\Omega$, se cumple</p>
+  <div style="overflow-x: auto;">
+  \[
+    \begin{aligned}
+      \left(\liminf_{n\to\infty}A_n\right)^c
+      &amp;=\limsup_{n\to\infty}A_n^c,\\
+      \left(\limsup_{n\to\infty}A_n\right)^c
+      &amp;=\liminf_{n\to\infty}A_n^c.
+    \end{aligned}
+  \]
+</div>
+  <button aria-controls="respuesta-003" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-003" class="resp-box">
+    <p>Aplicando dos veces las leyes de De Morgan obtenemos</p>
+    <div style="overflow-x: auto;">
+  \[
+      \begin{aligned}
+        \left(\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n\right)^c
+        &amp;=\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_n^c\\
+        &amp;=\limsup_{n\to\infty}A_n^c.
+      \end{aligned}
+    \]
+</div>
+    <p>Para la segunda identidad,</p>
+    <div style="overflow-x: auto;">
+  \[
+      \begin{aligned}
+        \left(\bigcap_{m=1}^{\infty}\bigcup_{n=m}^{\infty}A_n\right)^c
+        &amp;=\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n^c\\
+        &amp;=\liminf_{n\to\infty}A_n^c.
+      \end{aligned}
+    \]
+</div>
+  </div>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Solamente una cantidad finita de reclamaciones.</b></p>
+  <p>En el modelo de registros anuales, que haya reclamaciones en solamente una cantidad finita de años significa que, desde algún año, ya no las haya. Este evento es</p>
+  <div style="overflow-x: auto;">
+  \[
+    \left(\limsup_{n\to\infty}A_n\right)^c
+    =\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n^c.
+  \]
+</div>
+  <p>La expresión incluye la posibilidad de que no haya reclamaciones en ningún año, pues cero también es una cantidad finita.</p>
+</div>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Modificar una cantidad finita de términos conserva los conjuntos límite.</b></p>
+  <p>Si existe $n_0$ tal que $A_n=B_n$ para todo $n\geq n_0$, entonces</p>
+  <div style="overflow-x: auto;">
+  \[
+    \liminf_{n\to\infty}A_n=\liminf_{n\to\infty}B_n,
+    \qquad
+    \limsup_{n\to\infty}A_n=\limsup_{n\to\infty}B_n.
+  \]
+</div>
+  <button aria-controls="respuesta-004" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-004" class="resp-box">
+    <p>Para cada $\omega$, las pertenencias a $A_n$ y $B_n$ coinciden desde $n_0$. Cambiar las pertenencias en los primeros $n_0-1$ índices conserva tanto la propiedad de pertenecer a una cantidad infinita de términos como la de pertenecer a todos a partir de algún índice. Las interpretaciones de los límites inferior y superior dan ambas igualdades.</p>
+  </div>
+</div>
+
+<h1 class="page-subtitle">Convergencia de una sucesión de eventos</h1>
+
+<div class="definicion-box" id="se-convergencia">
+  <h1 class="number-title-practica">Definición</h1>
+  <p>Se dice que $(A_n)_{n\geq1}$ <b>converge al conjunto $A$</b> si</p>
+  <div style="overflow-x: auto;">
+  \[
+    \liminf_{n\to\infty}A_n
+    =\limsup_{n\to\infty}A_n=A.
+  \]
+</div>
+  <p>En este caso escribimos</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n\longrightarrow A
+    \qquad\text{o}\qquad
+    \lim_{n\to\infty}A_n=A.
+  \]
+</div>
+  <p>Si los límites inferior y superior son distintos, la sucesión no converge en este sentido.</p>
+</div>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Convergencia y estabilización de la pertenencia de cada resultado.</b></p>
+  <p>Se tiene $A_n\to A$ si y solo si para cada $\omega\in\Omega$ existe un índice $N(\omega)$ tal que, para todo $n\geq N(\omega)$,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \omega\in A_n\iff\omega\in A.
+  \]
+</div>
+  <p>Esto significa que cada resultado termina permaneciendo dentro de todos los eventos posteriores, si pertenece a $A$, o fuera de todos ellos, si no pertenece a $A$.</p>
+  <button aria-controls="respuesta-005" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-005" class="resp-box">
+    <p>Supongamos $A_n\to A$. Si $\omega\in A$, pertenece al límite inferior y, por tanto, a todos los $A_n$ a partir de algún índice. Si $\omega\notin A$, no pertenece al límite superior; así, pertenece a solamente una cantidad finita de los $A_n$ y queda fuera de todos los posteriores.</p>
+    <p>Recíprocamente, supongamos que se cumple la condición indicada. Cada $\omega\in A$ pertenece a todos los $A_n$ desde algún índice, de modo que $A\subseteq\liminf_n A_n$. Cada $\omega\notin A$ queda fuera de todos los $A_n$ desde algún índice y, por ello, no pertenece a $\limsup_n A_n$.</p>
+    <p>Junto con la inclusión general entre los conjuntos límite, obtenemos</p>
+    <div style="overflow-x: auto;">
+  \[
+      A\subseteq\liminf_n A_n
+      \subseteq\limsup_n A_n\subseteq A.
+    \]
+</div>
+    <p>Las cuatro expresiones representan el mismo conjunto.</p>
+  </div>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p>El índice $N(\omega)$ puede depender del resultado $\omega$. Por ejemplo, en $\Omega=\mathbb{N}$, los conjuntos $A_n=\{1,\ldots,n\}$ convergen a $\mathbb{N}$. Cada número termina perteneciendo a todos los conjuntos posteriores, aunque ningún $A_n$ sea igual a $\mathbb{N}$.</p>
+</div>
+
+<div class="teorema-box" id="se-limite-monotono">
+  <h1 class="number-title-practica">Teorema</h1>
+  <p><b>Toda sucesión monótona de eventos converge.</b></p>
+  <ol>
+    <li><p>Si $(A_n)$ es creciente, entonces</p>
+      <div style="overflow-x: auto;">
+  \[
+        \lim_{n\to\infty}A_n=\bigcup_{n=1}^{\infty}A_n.
+      \]
+</div>
+    </li>
+    <li><p>Si $(A_n)$ es decreciente, entonces</p>
+      <div style="overflow-x: auto;">
+  \[
+        \lim_{n\to\infty}A_n=\bigcap_{n=1}^{\infty}A_n.
+      \]
+</div>
+    </li>
+  </ol>
+  <button aria-controls="respuesta-006" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-006" class="resp-box">
+    <p><b>Caso creciente.</b> Si $\omega\in\bigcup_n A_n$, existe $n_0$ tal que $\omega\in A_{n_0}$. Por las inclusiones crecientes, $\omega\in A_n$ para todo $n\geq n_0$. Así,</p>
+    <div style="overflow-x: auto;">
+  \[
+      \bigcup_n A_n\subseteq\liminf_n A_n
+      \subseteq\limsup_n A_n\subseteq\bigcup_n A_n.
+    \]
+</div>
+    <p>Esto prueba la primera igualdad.</p>
+    <p><b>Caso decreciente.</b> Si $\omega$ no pertenece a $\bigcap_n A_n$, existe $n_0$ con $\omega\notin A_{n_0}$. Las inclusiones decrecientes implican que queda fuera de todos los $A_n$ con $n\geq n_0$, por lo que no pertenece al límite superior. Por tanto,</p>
+    <div style="overflow-x: auto;">
+  \[
+      \bigcap_n A_n\subseteq\liminf_n A_n
+      \subseteq\limsup_n A_n\subseteq\bigcap_n A_n.
+    \]
+</div>
+    <p>Las inclusiones dan la segunda igualdad.</p>
+  </div>
+</div>
+
+<div class="notacion-box">
+  <h2 class="title-notacion">Notación</h2>
+  <p>Escribimos <b>$A_n\uparrow A$</b> cuando la sucesión es creciente y su unión es $A$. Escribimos <b>$A_n\downarrow A$</b> cuando es decreciente y su intersección es $A$.</p>
+  <p>El teorema anterior asegura que en ambos casos $A_n\to A$.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Una sucesión creciente cuyo límite no incluye un extremo.</b></p>
+  <p>En $\Omega=[0,1]$, sea</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n=\left[0,1-\frac{1}{n}\right].
+  \]
+</div>
+  <p>La sucesión es creciente. Cada $x\in[0,1)$ pertenece a $A_n$ cuando $n$ es suficientemente grande, mientras que $1$ no pertenece a ningún término. Por ello,</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n\uparrow[0,1).
+  \]
+</div>
+  <p>Para determinar el límite como conjunto hay que comprobar la pertenencia de sus puntos, incluidos los extremos de los intervalos.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Una sucesión convergente que no es monótona.</b></p>
+  <p>En $\Omega=\mathbb{N}$, sea $A_n=\{n\}$. Cada resultado $k\in\mathbb{N}$ pertenece únicamente al término $A_k$. Por tanto, ningún resultado pertenece a una cantidad infinita de los $A_n$, y</p>
+  <div style="overflow-x: auto;">
+  \[
+    \liminf_{n\to\infty}A_n
+    =\limsup_{n\to\infty}A_n=\emptyset.
+  \]
+</div>
+  <p>Así, $A_n\to\emptyset$, aunque cada $A_n$ sea no vacío y la sucesión no sea creciente ni decreciente.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Una sucesión que no converge.</b></p>
+  <p>En $\Omega=\{a,b,c\}$, definamos</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_{2n-1}=\{a,b\},\qquad
+    A_{2n}=\{b,c\},\qquad n\geq1.
+  \]
+</div>
+  <p>El resultado $b$ pertenece a todos los términos. Los resultados $a$ y $c$ pertenecen cada uno a una cantidad infinita de términos, pero también quedan fuera de una cantidad infinita de ellos. En consecuencia,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \liminf_{n\to\infty}A_n=\{b\},\qquad
+    \limsup_{n\to\infty}A_n=\{a,b,c\}.
+  \]
+</div>
+  <p>Como estos conjuntos son distintos, la sucesión no converge.</p>
+</div>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Operaciones con sucesiones convergentes.</b></p>
+  <p>Si $A_n\to A$ y $B_n\to B$, entonces</p>
+  <div style="overflow-x: auto;">
+  \[
+    \begin{aligned}
+      A_n^c&amp;\longrightarrow A^c,\\
+      A_n\cup B_n&amp;\longrightarrow A\cup B,\\
+      A_n\cap B_n&amp;\longrightarrow A\cap B,\\
+      A_n\setminus B_n&amp;\longrightarrow A\setminus B,\\
+      A_n\triangle B_n&amp;\longrightarrow A\triangle B.
+    \end{aligned}
+  \]
+</div>
+  <button aria-controls="respuesta-007" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-007" class="resp-box">
+    <p>Fijemos $\omega\in\Omega$. Por el criterio de convergencia, desde cierto índice la pertenencia de $\omega$ a $A_n$ coincide con su pertenencia a $A$. Desde otro índice ocurre lo mismo con $B_n$ y $B$.</p>
+    <p>Tomando el mayor de estos dos índices, ambas pertenencias coinciden simultáneamente con las de los conjuntos límite. Por ello, cualquier operación de la lista produce también la misma pertenencia que la operación correspondiente sobre $A$ y $B$. Aplicamos de nuevo el criterio de convergencia.</p>
+  </div>
+</div>
+
+<h1 class="page-subtitle">Ampliación: funciones indicadoras</h1>
+
+<div class="definicion-box">
+  <h1 class="number-title-practica">Definición</h1>
+  <p>Para un conjunto $A\subseteq\Omega$, su <b>función indicadora</b> es</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbf{1}_A(\omega)=
+    \begin{cases}
+      1,&amp;\omega\in A,\\
+      0,&amp;\omega\notin A.
+    \end{cases}
+  \]
+</div>
+  <p>Esta función representa con un uno o un cero si el resultado pertenece al conjunto.</p>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p>El criterio de convergencia puede expresarse mediante indicadoras:</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_n\longrightarrow A
+    \iff
+    \mathbf{1}_{A_n}(\omega)\longrightarrow\mathbf{1}_A(\omega)
+    \quad\text{para cada }\omega\in\Omega.
+  \]
+</div>
+  <p>En efecto, una sucesión de ceros y unos converge a cero o a uno exactamente cuando termina siendo constante con ese valor. Esta equivalencia relaciona los límites de conjuntos con la convergencia punto a punto de funciones.</p>
+</div>
+
+<div class="notacion-box"><h2 class="title-notacion">Notación</h2><p>También se utiliza la notación $\{A_n\text{ i.o.}\}$ para $\limsup_n A_n$ («infinitas veces») y $\{A_n\text{ ult.}\}$ para $\liminf_n A_n$ («a partir de cierto índice»). En estas notas escribiremos preferentemente los símbolos $\limsup$ y $\liminf$.</p></div>
+
+</article>
+
+<article id="familias-conjuntos">
+
+<h1 class="page-title">Familias de conjuntos y espacios medibles</h1>
+
+<div class="nota-box"><h2>Introducción</h2><p>Las operaciones anteriores permiten formular nuevos eventos a partir de otros. Para asignar probabilidades de manera coherente necesitamos una familia que permanezca cerrada bajo las operaciones que utilizaremos. Comenzamos con operaciones finitas y después incorporamos las numerables.</p></div>
+
+<h1 class="page-subtitle">Álgebras y $\sigma$-álgebras</h1>
+
+<div class="definicion-box" id="algebra-conjuntos">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Álgebra de conjuntos.</strong></p>
+<p>Sea $\Omega\neq\emptyset$. Una familia $\mathcal A\subseteq\mathcal P(\Omega)$ es un <strong>álgebra sobre $\Omega$</strong> si:</p>
+<ol><li>$\Omega\in\mathcal A$.</li><li>Si $A\in\mathcal A$, entonces $A^c\in\mathcal A$.</li><li>Si $A,B\in\mathcal A$, entonces $A\cup B\in\mathcal A$.</li></ol>
+<p>El tercer requisito equivale al cierre bajo uniones finitas. Por las leyes de De Morgan, un álgebra también contiene a $\emptyset$ y es cerrada bajo intersecciones finitas y diferencias.</p>
+</div>
+
+<div class="definicion-box" id="sigma-algebra">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>$\sigma$-álgebra.</strong></p>
+<p>Sea $\Omega\neq\emptyset$. Una familia $\mathcal F\subseteq\mathcal P(\Omega)$ es una <strong>$\sigma$-álgebra sobre $\Omega$</strong> si:</p>
+<ol><li>$\Omega\in\mathcal F$.</li><li>Si $A\in\mathcal F$, entonces $A^c\in\mathcal F$.</li><li>Si $A_n\in\mathcal F$ para todo $n\geq1$, entonces $\bigcup_{n=1}^{\infty}A_n\in\mathcal F$.</li></ol>
+<p>Toda $\sigma$-álgebra es un álgebra. Los requisitos ya implican que la familia es no vacía.</p>
+</div>
+
+<div class="teorema-box" id="sigma-operaciones">
+<h1 class="number-title-practica">Proposición</h1>
+<p><strong>Operaciones y límites en una $\sigma$-álgebra.</strong></p>
+<p>Sean $A,B\in\mathcal F$ y $A_n\in\mathcal F$ para todo $n\geq1$, donde $\mathcal F$ es una $\sigma$-álgebra. Entonces pertenecen a $\mathcal F$ los conjuntos</p><div style="overflow-x:auto;">\[
+\emptyset,\quad A^c,\quad A\setminus B,\quad A\triangle B,\quad
+\bigcup_{n=1}^{\infty}A_n,\quad\bigcap_{n=1}^{\infty}A_n,
+\quad\liminf_{n\to\infty}A_n,\quad\limsup_{n\to\infty}A_n.
+\]</div><p>En particular, si $A_n\to A$, entonces $A\in\mathcal F$.</p><button aria-controls="respuesta-008" class="respButton" type="button">Demostración</button>
+<div id="respuesta-008" class="resp-box"><p>Tenemos $\emptyset=\Omega^c\in\mathcal F$. El cierre bajo complementos y uniones numerables forma parte de la definición. Las intersecciones se obtienen mediante De Morgan; las operaciones finitas se incluyen completando las familias con $\emptyset$ o $\Omega$.</p><p>Las identidades $A\setminus B=A\cap B^c$ y $A\triangle B=(A\setminus B)\cup(B\setminus A)$ prueban las afirmaciones correspondientes.</p><p>Para cada $m$, tanto $V_m=\bigcap_{n\geq m}A_n$ como $U_m=\bigcup_{n\geq m}A_n$ pertenecen a $\mathcal F$. Por ello, $\liminf_n A_n=\bigcup_mV_m$ y $\limsup_n A_n=\bigcap_mU_m$ pertenecen a $\mathcal F$. Si ambos coinciden con $A$, también $A\in\mathcal F$.</p></div>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>Esta propiedad asegura que los conjuntos que describen el comportamiento a largo plazo siguen siendo eventos medibles. Se aplicará, en particular, a la $\sigma$-álgebra de Borel.</p></div>
+
+<div class="definicion-box" id="espacio-medible">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Espacio medible.</strong></p>
+<p>El par $(\Omega,\mathcal F)$, donde $\Omega\neq\emptyset$ y $\mathcal F$ es una $\sigma$-álgebra sobre $\Omega$, se llama <strong>espacio medible</strong>. Los elementos de $\mathcal F$ son los <strong>conjuntos medibles</strong>; en el contexto probabilístico son los <strong>eventos del modelo</strong>.</p><p>Cuando $\mathcal F=\mathcal P(\Omega)$, todos los subconjuntos son medibles. En general, la familia elegida puede ser más pequeña.</p>
+</div>
+
+<div class="ejemplo-box">
+<h1 class="number-title-practica">Ejemplo</h1>
+<p><strong>Una familia que distingue únicamente paridad.</strong></p>
+<p>Para un dado podemos tomar $\Omega=\{1,2,3,4,5,6\}$ y</p><div style="overflow-x:auto;">\[
+\mathcal F_0=\{\emptyset,\Omega,\{2,4,6\},\{1,3,5\}\}.
+\]</div><p>Esta familia es una $\sigma$-álgebra: los complementos intercambian los dos grupos y cualquier unión de sus elementos vuelve a estar en ella. Permite distinguir un resultado par de uno impar, pero no cada cara por separado. Por ejemplo, $\{6\}\notin\mathcal F_0$.</p>
+</div>
+
+<h1 class="page-subtitle">$\sigma$-álgebras generadas</h1>
+
+<div class="nota-box"><h2>Motivación</h2><p>Si una familia $\mathcal C\subseteq\mathcal P(\Omega)$ contiene los conjuntos que queremos medir, buscamos una $\sigma$-álgebra que los incluya. La familia $\mathcal P(\Omega)$ siempre sirve; para incorporar solo lo que obliga la estructura, elegimos la menor por inclusión.</p></div>
+
+<div class="teorema-box" id="sigma-generada">
+<h1 class="number-title-practica">Teorema y definición</h1>
+<p><strong>$\sigma$-álgebra generada y propiedad de minimalidad.</strong></p>
+<p>Para cualquier familia $\mathcal C\subseteq\mathcal P(\Omega)$ existe una única <strong>menor $\sigma$-álgebra por inclusión</strong> que contiene a $\mathcal C$. Se llama <strong>$\sigma$-álgebra generada por $\mathcal C$</strong> y se denota por $\sigma(\mathcal C)$. Está dada por</p><div style="overflow-x:auto;">\[
+\sigma(\mathcal C)=\bigcap_{\substack{\mathcal G\text{ es una }\sigma\text{-álgebra sobre }\Omega\\
+\mathcal C\subseteq\mathcal G}}\mathcal G.
+\]</div><p>Esto significa que $\mathcal C\subseteq\sigma(\mathcal C)$ y que, para toda $\sigma$-álgebra $\mathcal G$ sobre $\Omega$,</p><div style="overflow-x:auto;">\[
+\mathcal C\subseteq\mathcal G\quad\Longrightarrow\quad\sigma(\mathcal C)\subseteq\mathcal G.
+\]</div><button aria-controls="respuesta-009" class="respButton" type="button">Demostración</button>
+<div id="respuesta-009" class="resp-box"><p>La familia de $\sigma$-álgebras que contienen a $\mathcal C$ no es vacía, pues contiene a $\mathcal P(\Omega)$. Su intersección contiene a $\Omega$; si un conjunto pertenece a todas ellas, su complemento también; y una unión numerable de conjuntos comunes sigue perteneciendo a todas. Por tanto, la intersección es una $\sigma$-álgebra y contiene a $\mathcal C$.</p><p>Por construcción está contenida en cualquier otra $\sigma$-álgebra que contenga a $\mathcal C$. Esto prueba la minimalidad. Si hubiera dos familias con esta propiedad, cada una estaría contenida en la otra, así que serían iguales.</p></div>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>«Menor» se refiere al <strong>orden por inclusión</strong>, no solamente al número de elementos. Si $\mathcal C\subseteq\mathcal D$, la minimalidad da $\sigma(\mathcal C)\subseteq\sigma(\mathcal D)$. Para probar que dos familias generan la misma $\sigma$-álgebra basta verificar que cada generador de una pertenece a la $\sigma$-álgebra generada por la otra.</p><p>Sobre cualquier conjunto no vacío existen, al menos, las $\sigma$-álgebras $\{\emptyset,\Omega\}$ y $\mathcal P(\Omega)$; pueden coincidir cuando $\Omega$ tiene un solo elemento.</p></div>
+
+<h1 class="page-subtitle">$\pi$-sistemas y $\lambda$-sistemas</h1>
+
+<div class="definicion-box" id="pi-sistema">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>$\pi$-sistema.</strong></p>
+<p>Una familia no vacía $\mathcal C\subseteq\mathcal P(\Omega)$ es un <strong>$\pi$-sistema</strong> si es cerrada bajo intersecciones de dos elementos:</p><div style="overflow-x:auto;">\[
+A,B\in\mathcal C\quad\Longrightarrow\quad A\cap B\in\mathcal C.
+\]</div><p>Por inducción, esto equivale al cierre bajo intersecciones finitas de uno o más elementos. Esta convención no exige que $\Omega$ ni $\emptyset$ pertenezcan a $\mathcal C$.</p>
+</div>
+
+<div class="definicion-box" id="lambda-sistema">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>$\lambda$-sistema o sistema de Dynkin.</strong></p>
+<p>Una familia $\mathcal D\subseteq\mathcal P(\Omega)$ es un <strong>$\lambda$-sistema</strong> si:</p><ol><li>$\Omega\in\mathcal D$.</li><li>Si $A,B\in\mathcal D$ y $A\subseteq B$, entonces $B\setminus A\in\mathcal D$.</li><li>Si $A_n\in\mathcal D$ y $A_n\subseteq A_{n+1}$ para todo $n$, entonces $\bigcup_{n=1}^{\infty}A_n\in\mathcal D$.</li></ol><p>Esta definición es equivalente a exigir que contenga a $\Omega$, sea cerrada bajo complementos y bajo uniones numerables de conjuntos disjuntos dos a dos.</p><button aria-controls="respuesta-010" class="respButton" type="button">Equivalencia de las dos formulaciones</button>
+<div id="respuesta-010" class="resp-box"><p>Con la definición dada, $A^c=\Omega\setminus A$ pertenece a $\mathcal D$. Si $A,B\in\mathcal D$ son disjuntos, entonces $A\subseteq B^c$; por diferencias anidadas, $B^c\setminus A\in\mathcal D$ y su complemento es $A\cup B$. Así se obtienen las uniones finitas disjuntas. Sus uniones parciales forman una sucesión creciente, por lo que también se obtienen las uniones numerables disjuntas.</p><p>Recíprocamente, supongamos los tres requisitos de la formulación alternativa. Si $A\subseteq B$, los conjuntos $A$ y $B^c$ son disjuntos y $B\setminus A=(A\cup B^c)^c$ pertenece a $\mathcal D$. Para $A_n\uparrow A$, los conjuntos $A_1$ y $A_n\setminus A_{n-1}$, $n\geq2$, son disjuntos y tienen unión $A$, que pertenece a $\mathcal D$.</p></div>
+</div>
+
+<div class="teorema-box" id="sigma-pi-lambda">
+<h1 class="number-title-practica">Proposición</h1>
+<p><strong>Caracterización de las $\sigma$-álgebras.</strong></p>
+<p>Una familia de subconjuntos de $\Omega$ es una $\sigma$-álgebra si y solo si es, simultáneamente, un $\pi$-sistema y un $\lambda$-sistema.</p><button aria-controls="respuesta-011" class="respButton" type="button">Demostración</button>
+<div id="respuesta-011" class="resp-box"><p>Una $\sigma$-álgebra cumple ambas definiciones por sus propiedades de cierre.</p><p>Recíprocamente, el $\lambda$-sistema contiene a $\Omega$ y es cerrado bajo complementos. La propiedad de $\pi$-sistema da intersecciones finitas y, por De Morgan, uniones finitas. Para cualquier sucesión $(A_n)$, las uniones parciales $B_m=\bigcup_{n=1}^m A_n$ pertenecen a la familia y forman una sucesión creciente. Su unión, que es $\bigcup_{n\geq1}A_n$, también pertenece a ella por la propiedad de $\lambda$-sistema.</p></div>
+</div>
+
+<h1 class="page-subtitle">Clases monótonas y teoremas de generación</h1>
+
+<div class="definicion-box" id="clase-monotona">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Clase monótona.</strong></p>
+<p>Una familia no vacía $\mathcal M\subseteq\mathcal P(\Omega)$ es una <strong>clase monótona</strong> si:</p><ol><li>Para toda sucesión creciente $A_n\in\mathcal M$, se tiene $\bigcup_n A_n\in\mathcal M$.</li><li>Para toda sucesión decreciente $A_n\in\mathcal M$, se tiene $\bigcap_n A_n\in\mathcal M$.</li></ol><p>Toda $\sigma$-álgebra es una clase monótona. También lo es todo $\lambda$-sistema: las intersecciones decrecientes se obtienen tomando complementos de uniones crecientes.</p>
+</div>
+
+<div class="teorema-box" id="teorema-clases-monotonas">
+<h1 class="number-title-practica">Teorema</h1>
+<p><strong>Teorema de las clases monótonas.</strong></p>
+<p>Sea $\mathcal A_0$ un álgebra sobre $\Omega$ y $\mathcal M$ una clase monótona. Si $\mathcal A_0\subseteq\mathcal M$, entonces</p><div style="overflow-x:auto;">\[
+\sigma(\mathcal A_0)\subseteq\mathcal M.
+\]</div><p>Equivalentemente, la menor clase monótona que contiene a $\mathcal A_0$ coincide con $\sigma(\mathcal A_0)$.</p><button aria-controls="respuesta-012" class="respButton" type="button">Demostración</button>
+<div id="respuesta-012" class="resp-box"><p>Sea $\mathcal M_0$ la intersección de todas las clases monótonas que contienen a $\mathcal A_0$. Esta intersección existe, es una clase monótona y contiene a $\mathcal A_0$. Como $\sigma(\mathcal A_0)$ es una de esas clases, $\mathcal M_0\subseteq\sigma(\mathcal A_0)$.</p><p><strong>Complementos.</strong> La familia $\mathcal H=\{B\subseteq\Omega:B^c\in\mathcal M_0\}$ es monótona, pues los complementos intercambian sucesiones crecientes y decrecientes. Contiene a $\mathcal A_0$, así que $\mathcal M_0\subseteq\mathcal H$. Por tanto, $\mathcal M_0$ es cerrada bajo complementos.</p><p><strong>Intersecciones.</strong> Fijemos $A\in\mathcal A_0$. La familia $\mathcal H_A=\{B\subseteq\Omega:A\cap B\in\mathcal M_0\}$ es monótona y contiene a $\mathcal A_0$, pues esta es un álgebra. Así, $A\cap B\in\mathcal M_0$ para todo $B\in\mathcal M_0$.</p><p>Fijemos ahora $B\in\mathcal M_0$. La familia $\mathcal K_B=\{C\subseteq\Omega:C\cap B\in\mathcal M_0\}$ también es monótona y, por el paso anterior, contiene a $\mathcal A_0$. Contiene entonces a $\mathcal M_0$. Concluimos que $\mathcal M_0$ es cerrada bajo intersecciones de dos elementos.</p><p>Como contiene a $\Omega$ y es cerrada bajo complementos e intersecciones finitas, $\mathcal M_0$ es un álgebra. Para una sucesión arbitraria de sus elementos, las uniones parciales son crecientes y pertenecen a $\mathcal M_0$, por lo que la unión numerable también pertenece a ella. Así, $\mathcal M_0$ es una $\sigma$-álgebra.</p><p>La minimalidad de $\sigma(\mathcal A_0)$ da la inclusión contraria y, por tanto, $\mathcal M_0=\sigma(\mathcal A_0)$. Toda clase monótona $\mathcal M$ que contenga a $\mathcal A_0$ contiene a $\mathcal M_0$, lo que prueba el enunciado.</p></div>
+</div>
+
+<div class="teorema-box" id="teorema-pi-lambda">
+<h1 class="number-title-practica">Teorema</h1>
+<p><strong>Teorema $\pi$–$\lambda$ de Dynkin.</strong></p>
+<p>Si un $\lambda$-sistema $\mathcal D$ contiene a un $\pi$-sistema $\mathcal C$, entonces</p><div style="overflow-x:auto;">\[
+\sigma(\mathcal C)\subseteq\mathcal D.
+\]</div><p>Equivalentemente, el menor $\lambda$-sistema que contiene a $\mathcal C$ es $\sigma(\mathcal C)$.</p><button aria-controls="respuesta-013" class="respButton" type="button">Demostración</button>
+<div id="respuesta-013" class="resp-box"><p>Sea $\mathcal L$ la intersección de todos los $\lambda$-sistemas que contienen a $\mathcal C$. Es un $\lambda$-sistema y satisface $\mathcal C\subseteq\mathcal L\subseteq\sigma(\mathcal C)$. Mostraremos que también es un $\pi$-sistema.</p><p>Fijemos $C\in\mathcal C$ y definamos</p><div style="overflow-x:auto;">\[
+\mathcal D_C=\{B\in\mathcal L:C\cap B\in\mathcal L\}.
+\]</div><p>Esta familia es un $\lambda$-sistema. Contiene a $\Omega$ porque $C\in\mathcal L$; las diferencias anidadas se conservan por $C\cap(B\setminus A)=(C\cap B)\setminus(C\cap A)$; y las uniones crecientes se conservan al intersectar con $C$. Además, contiene a $\mathcal C$ porque esta es un $\pi$-sistema. Por la minimalidad de $\mathcal L$, se tiene $\mathcal D_C=\mathcal L$.</p><p>Ahora fijemos $B\in\mathcal L$. La familia</p><div style="overflow-x:auto;">\[
+\mathcal E_B=\{A\in\mathcal L:A\cap B\in\mathcal L\}
+\]</div><p>es un $\lambda$-sistema por el mismo argumento. El paso anterior muestra que contiene a $\mathcal C$, de modo que $\mathcal E_B=\mathcal L$. Esto prueba que $A\cap B\in\mathcal L$ para cualesquiera $A,B\in\mathcal L$.</p><p>Así, $\mathcal L$ es simultáneamente un $\pi$-sistema y un $\lambda$-sistema, luego es una $\sigma$-álgebra. La minimalidad da $\mathcal L=\sigma(\mathcal C)$. Como $\mathcal L\subseteq\mathcal D$, queda probado el resultado.</p></div>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>Los dos teoremas permiten extender una propiedad desde una familia generadora. En el teorema de clases monótonas se parte de un <strong>álgebra</strong>; en el teorema de Dynkin se parte de un <strong>$\pi$-sistema</strong> contenido en un $\lambda$-sistema. Usaremos este último para demostrar la unicidad de medidas de probabilidad.</p></div>
+
+</article>
+
+<article id="sigma-algebra-borel">
+
+<h1 class="page-title">Espacios métricos, topología y conjuntos de Borel</h1>
+
+<div class="nota-box"><h2>Introducción</h2><p>Para trabajar con resultados reales necesitamos una $\sigma$-álgebra que contenga los intervalos y sus combinaciones numerables. La noción de distancia permite definir conjuntos abiertos; la topología reúne sus propiedades y conduce a la $\sigma$-álgebra de Borel. Repasaremos estos conceptos antes de especializarlos a $\mathbb R$.</p></div>
+
+<h1 class="page-subtitle">Métrica, bolas abiertas y conjuntos abiertos</h1>
+
+<div class="definicion-box" id="espacio-metrico">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Métrica y espacio métrico.</strong></p>
+<p>Sea $X\neq\emptyset$. Una función $d:X\times X\to\mathbb R$ es una <strong>métrica</strong> si, para cualesquiera $x,y,z\in X$, satisface:</p><ol><li><strong>No negatividad y separación:</strong> $d(x,y)\geq0$, y $d(x,y)=0$ si y solo si $x=y$.</li><li><strong>Simetría:</strong> $d(x,y)=d(y,x)$.</li><li><strong>Desigualdad del triángulo:</strong> $d(x,z)\leq d(x,y)+d(y,z)$.</li></ol><p>El par $(X,d)$ se llama <strong>espacio métrico</strong>.</p>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>En $\mathbb R$, la función $d(x,y)=|x-y|$ es una métrica, llamada <strong>usual</strong> o <strong>euclidiana</strong>. Salvo que indiquemos otra cosa, consideraremos a $\mathbb R$ con esta distancia.</p></div>
+
+<div class="definicion-box" id="bola-abierta">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Bola abierta.</strong></p>
+<p>En un espacio métrico $(X,d)$, la <strong>bola abierta</strong> de centro $x\in X$ y radio $r\gt0$ es</p><div style="overflow-x:auto;">\[
+B_r(x)=\{y\in X:d(x,y)\lt r\}.
+\]</div><p>En $\mathbb R$ con la métrica usual, $B_r(x)=(x-r,x+r)$.</p>
+</div>
+
+<div class="definicion-box" id="abierto-metrico">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Conjunto abierto en un espacio métrico.</strong></p>
+<p>Un conjunto $U\subseteq X$ es <strong>abierto</strong> si para cada $x\in U$ existe $r\gt0$ tal que $B_r(x)\subseteq U$. En $\mathbb R$, esto significa que cada punto de $U$ tiene un intervalo abierto a su alrededor contenido en $U$.</p>
+</div>
+
+<div class="teorema-box" id="bolas-son-abiertas">
+<h1 class="number-title-practica">Proposición</h1>
+<p><strong>Toda bola abierta es un conjunto abierto.</strong></p>
+<p>En cualquier espacio métrico $(X,d)$, la bola $B_r(x)$ es abierta.</p><button aria-controls="respuesta-014" class="respButton" type="button">Demostración</button>
+<div id="respuesta-014" class="resp-box"><p>Sea $y\in B_r(x)$ y tomemos $\varepsilon=r-d(x,y)\gt0$. Si $z\in B_\varepsilon(y)$, la desigualdad del triángulo da</p><div style="overflow-x:auto;">\[
+d(x,z)\leq d(x,y)+d(y,z)\lt d(x,y)+\varepsilon=r.
+\]</div><p>Por tanto, $B_\varepsilon(y)\subseteq B_r(x)$. Como esto vale para cada $y$ de la bola, esta es abierta.</p></div>
+</div>
+
+<h1 class="page-subtitle">Espacios topológicos y conjuntos cerrados</h1>
+
+<div class="definicion-box" id="espacio-topologico">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Topología y espacio topológico.</strong></p>
+<p>Sea $X$ un conjunto no vacío. Una familia $\tau\subseteq\mathcal P(X)$ es una <strong>topología sobre $X$</strong> si:</p><ol><li>$\emptyset,X\in\tau$.</li><li>La intersección de una cantidad finita de elementos de $\tau$ pertenece a $\tau$.</li><li>La unión de una familia arbitraria de elementos de $\tau$ pertenece a $\tau$.</li></ol><p>El par $(X,\tau)$ se llama <strong>espacio topológico</strong> y los elementos de $\tau$ son sus <strong>conjuntos abiertos</strong>.</p>
+</div>
+
+<div class="teorema-box">
+<h1 class="number-title-practica">Proposición</h1>
+<p><strong>Topología inducida por una métrica.</strong></p>
+<p>Los conjuntos abiertos de un espacio métrico $(X,d)$ forman una topología, denotada por $\tau_d$.</p><button aria-controls="respuesta-015" class="respButton" type="button">Demostración</button>
+<div id="respuesta-015" class="resp-box"><p>$X$ es abierto porque todas sus bolas están contenidas en él; el vacío cumple la definición sin puntos que verificar. Si un punto pertenece a una unión de abiertos, pertenece a alguno de ellos y tiene una bola contenida en ese abierto y, por tanto, en la unión.</p><p>Si $x\in U_1\cap\cdots\cap U_m$, elegimos para cada $i$ un radio $r_i\gt0$ con $B_{r_i}(x)\subseteq U_i$. El mínimo de estos radios es positivo y su bola queda contenida en la intersección. Así se verifican los axiomas de topología.</p></div>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>Con la topología inducida por $|x-y|$, los abiertos de $\mathbb R$ son uniones arbitrarias de intervalos abiertos. Más adelante probaremos que basta una unión a lo sumo numerable de intervalos con extremos racionales.</p></div>
+
+<div class="definicion-box" id="conjunto-cerrado">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Conjunto cerrado.</strong></p>
+<p>En un espacio topológico $(X,\tau)$, un conjunto $F\subseteq X$ es <strong>cerrado</strong> si su complemento $X\setminus F$ es abierto.</p><p>En $\mathbb R$, $(a,b)$ es abierto y $[a,b]$ es cerrado cuando $a\lt b$. Los conjuntos $\emptyset$ y $\mathbb R$ son abiertos y cerrados a la vez.</p>
+</div>
+
+<h1 class="page-subtitle">La $\sigma$-álgebra de Borel</h1>
+
+<div class="nota-box">
+  <h2>Introducción</h2>
+  <p>Cuando el resultado de un experimento se representa mediante un número real, muchas preguntas se expresan mediante desigualdades: que una cantidad no supere cierto valor, que esté entre dos límites o que quede fuera de un intervalo.</p>
+  <p>Por ejemplo, si $x\in\mathbb{R}$ representa el balance anual de una cartera, podemos considerar los eventos</p>
+  <div style="overflow-x: auto;">
+  \[
+    \begin{aligned}
+      A_b &amp;= \{x\in\mathbb{R}:x\leq b\}=(-\infty,b],\\
+      C_{a,b} &amp;= \{x\in\mathbb{R}:a&lt;x\leq b\}=(a,b],\\
+      D_{a,b} &amp;= \{x\in\mathbb{R}:x\leq a\text{ o }x&gt;b\}.
+    \end{aligned}
+  \]
+</div>
+  <p>Si elegimos una familia de eventos medibles, esperamos que también podamos expresar la negación de un evento, la ocurrencia de alguno de varios eventos y la ocurrencia simultánea de una sucesión de eventos. Por ello, la familia elegida debe ser una $\sigma$-álgebra.</p>
+  <p><b>La pregunta que guiará esta sección es:</b> ¿cuál es la menor $\sigma$-álgebra sobre $\mathbb{R}$ que contiene los intervalos que usamos para formular estas preguntas?</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Construir un evento a partir de preguntas de umbral.</b></p>
+  <p>Sean $a&lt;b$. Si podemos distinguir los eventos «$x\leq a$» y «$x\leq b$», también queremos distinguir el evento «$a&lt;x\leq b$». La relación entre ellos es</p>
+  <div style="overflow-x: auto;">
+  \[
+    (a,b]=(-\infty,b]\setminus(-\infty,a].
+  \]
+</div>
+  <figure class="imagen-box">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="100%" style="max-width: 430px; height: auto; display: block; margin: auto;" role="img" aria-labelledby="borel-fig-titulo borel-fig-desc">
+      <title id="borel-fig-titulo">Un intervalo construido mediante dos umbrales</title>
+      <desc id="borel-fig-desc">La primera recta señala los valores menores o iguales que b. La segunda señala los menores o iguales que a. Al quitar la segunda región de la primera, queda el intervalo abierto en a y cerrado en b.</desc>
+      <g fill="none" stroke="#b8c6d3" stroke-width="1.5">
+        <path d="M28 50H335 M28 120H335 M28 190H335" />
+        <path d="M130 38V205 M265 38V205" stroke-dasharray="3 5" />
+      </g>
+      <g fill="#243247" font-family="Georgia,serif" font-size="16">
+        <text x="28" y="24">1. x ≤ b</text>
+        <text x="28" y="94">2. x ≤ a</text>
+        <text x="28" y="164">3. a &lt; x ≤ b</text>
+        <text x="125" y="224">a</text><text x="260" y="224">b</text>
+      </g>
+      <g stroke="#315b87" stroke-width="5" fill="#315b87">
+        <path d="M30 50H265 M30 120H130" />
+        <circle cx="265" cy="50" r="4" /><circle cx="130" cy="120" r="4" />
+      </g>
+      <g stroke="#b7791f" stroke-width="5">
+        <path d="M130 190H265" />
+        <circle cx="130" cy="190" r="5" fill="#f4f7f9" stroke-width="2.5" />
+        <circle cx="265" cy="190" r="4" fill="#b7791f" />
+      </g>
+      <g fill="#315b87"><path d="M27 50L38 43V57Z M27 120L38 113V127Z" /></g>
+    </svg>
+    <figcaption>El punto vacío excluye el extremo $a$; el punto lleno incluye el extremo $b$.</figcaption>
+  </figure>
+  <p>Esta identidad muestra que una familia pequeña de preguntas puede generar otras mediante operaciones de conjuntos. Más adelante demostraremos que los eventos de la forma $(-\infty,b]$ generan todos los conjuntos borelianos.</p>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p>Elegir una $\sigma$-álgebra establece qué eventos son medibles en el modelo. La asignación de un número a cada evento se realizará cuando definamos una medida de probabilidad.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>La familia de los abiertos requiere ampliarse.</b></p>
+  <p>El intervalo $(0,1)$ es abierto, pero su complemento</p>
+  <div style="overflow-x: auto;">
+  \[
+    (-\infty,0]\cup[1,\infty)
+  \]
+</div>
+  <p>no es abierto: ningún intervalo abierto alrededor de $0$ está contenido en él. Por tanto, la familia de todos los abiertos de $\mathbb{R}$ no es una $\sigma$-álgebra.</p>
+  <p>Además, aunque cada intervalo $(-1/n,1/n)$ es abierto,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \bigcap_{n=1}^{\infty}\left(-\frac{1}{n},\frac{1}{n}\right)=\{0\},
+  \]
+</div>
+  <p>y $\{0\}$ no es abierto. La definición que sigue incorpora los conjuntos que deben ser medibles al exigir las propiedades de una $\sigma$-álgebra.</p>
+</div>
+
+<div class="definicion-box" id="borel-definicion">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>$\sigma$-álgebra de Borel.</strong></p>
+<p>Sea $(X,\tau)$ un espacio topológico. La <strong>$\sigma$-álgebra de Borel</strong> es la menor $\sigma$-álgebra que contiene todos sus abiertos:</p><div style="overflow-x:auto;">\[
+\mathcal B(X)=\sigma(\tau).
+\]</div><p>Sus elementos se llaman <strong>conjuntos de Borel</strong> o <strong>borelianos</strong>. En particular, $\mathcal B(\mathbb R)$ se obtiene de la topología usual de $\mathbb R$.</p>
+</div>
+
+<h1 class="page-subtitle">Borelianos de $\mathbb R$ y eventos de umbral</h1>
+
+<div class="notacion-box">
+  <h2 class="title-notacion">Notación</h2>
+  <ul>
+    <li>$x\in\mathbb{R}$ indica que $x$ es un número real.</li>
+    <li>$A\in\mathcal{B}(\mathbb{R})$ indica que $A$ es un conjunto boreliano; en particular, $A\subseteq\mathbb{R}$.</li>
+    <li>Si $\mathcal{C}$ es una familia de conjuntos, la expresión $\mathcal{C}\subseteq\mathcal{B}(\mathbb{R})$ significa que cada elemento de $\mathcal{C}$ es boreliano.</li>
+  </ul>
+  <p>Los complementos que se utilicen en $\mathbb{R}$ se toman respecto de $\mathbb{R}$.</p>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Observación</h2><p>La <a href="#sigma-generada">propiedad de minimalidad</a> se aplica a los abiertos: si $\mathcal F$ es una $\sigma$-álgebra sobre $\mathbb R$ que los contiene a todos, entonces $\mathcal B(\mathbb R)\subseteq\mathcal F$. Para identificar una familia con la de Borel utilizaremos sus generadores.</p></div>
+
+<h1 class="page-subtitle">Primeros ejemplos y propiedades</h1>
+
+<div class="teorema-box">
+  <h1 class="number-title-practica">Proposición</h1>
+  <p><b>Conjuntos que pertenecen a $\mathcal{B}(\mathbb{R})$.</b></p>
+  <ol>
+    <li>Todo abierto y todo cerrado de $\mathbb{R}$ es boreliano.</li>
+    <li>Todo intervalo, acotado o no acotado, es boreliano.</li>
+    <li>Todo conjunto con un solo elemento es boreliano.</li>
+    <li>Todo conjunto finito o numerable es boreliano; también lo es su complemento.</li>
+  </ol>
+  <button aria-controls="respuesta-016" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-016" class="resp-box">
+    <p>Los abiertos pertenecen a $\mathcal{B}(\mathbb{R})$ por definición. Los cerrados pertenecen a ella porque son complementos de abiertos.</p>
+    <p>Los intervalos abiertos y cerrados, incluidos los semiejes correspondientes, son entonces borelianos. Si $a&lt;b$, los intervalos semiabiertos se obtienen mediante</p>
+    <div style="overflow-x: auto;">
+  \[
+      (a,b]=[a,b]\cap(a,\infty),\qquad
+      [a,b)=[a,b]\cap(-\infty,b).
+    \]
+</div>
+    <p>Estas son intersecciones finitas de borelianos. Los casos degenerados corresponden al vacío o a un conjunto con un solo elemento. Para cada $x\in\mathbb{R}$, también podemos escribir</p>
+    <div style="overflow-x: auto;">
+  \[
+      \{x\}=\bigcap_{n=1}^{\infty}
+      \left(x-\frac{1}{n},x+\frac{1}{n}\right).
+    \]
+</div>
+    <p>Finalmente, si $A=\{x_1,x_2,\ldots\}$ es numerable, entonces $A=\bigcup_{n\geq1}\{x_n\}$ es boreliano. Los conjuntos finitos se tratan mediante uniones finitas; sus complementos son borelianos por el cierre bajo complementos.</p>
+  </div>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Los racionales y los irracionales son borelianos.</b></p>
+  <p>Como $\mathbb{Q}$ es numerable, podemos enumerar sus elementos como $q_1,q_2,\ldots$. Así,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{Q}=\bigcup_{n=1}^{\infty}\{q_n\}
+    \in\mathcal{B}(\mathbb{R}).
+  \]
+</div>
+  <p>Tomando complementos obtenemos</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{R}\setminus\mathbb{Q}\in\mathcal{B}(\mathbb{R}).
+  \]
+</div>
+  <p>Un conjunto boreliano puede tener una forma distinta de un intervalo y puede ser no numerable, como ocurre con el conjunto de los irracionales.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Justificar la medibilidad mediante una construcción.</b></p>
+  <p>Consideremos el conjunto</p>
+  <div style="overflow-x: auto;">
+  \[
+    A=\bigl([0,1]\setminus\mathbb{Q}\bigr)
+      \cup\{2,3,4,\ldots\}.
+  \]
+</div>
+  <p>El intervalo $[0,1]$ y el conjunto $\mathbb{Q}$ son borelianos, de modo que su diferencia es boreliana. El conjunto $\{2,3,4,\ldots\}$ es numerable y, por tanto, boreliano. La unión de estas dos piezas también es boreliana.</p>
+  <p>Para demostrar que un conjunto es boreliano, resulta útil <b>expresarlo mediante operaciones permitidas sobre conjuntos cuya medibilidad ya conocemos</b>.</p>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Operaciones con borelianos</h2><p>Por la <a href="#sigma-operaciones">proposición sobre operaciones y límites en una $\sigma$-álgebra</a>, los complementos, diferencias, diferencias simétricas, uniones e intersecciones numerables y límites inferior y superior de borelianos vuelven a ser borelianos. Aquí todos los complementos se toman respecto de $\mathbb R$.</p></div>
+
+<h1 class="page-subtitle">Familias que generan la $\sigma$-álgebra de Borel</h1>
+
+<div class="teorema-box" id="borel-base-racional">
+  <h1 class="number-title-practica">Teorema</h1>
+  <p><b>Todo abierto es una unión numerable de intervalos con extremos racionales.</b></p>
+  <p>Si $U\subseteq\mathbb{R}$ es abierto, entonces</p>
+  <div style="overflow-x: auto;">
+  \[
+    U=\bigcup_{\substack{p,q\in\mathbb{Q},\ p&lt;q\\(p,q)\subseteq U}}(p,q).
+  \]
+</div>
+  <p>Esta unión es a lo sumo numerable. Cuando $U=\emptyset$, se interpreta como la unión vacía.</p>
+  <button aria-controls="respuesta-017" class="respButton" type="button">Demostración</button>
+  <div id="respuesta-017" class="resp-box">
+    <p>Cada intervalo de la unión está contenido en $U$, así que la unión está contenida en $U$.</p>
+    <p>Para la inclusión contraria, tomemos $x\in U$. Como $U$ es abierto, existe $\varepsilon&gt;0$ tal que el intervalo $(x-\varepsilon,x+\varepsilon)$ está contenido en $U$. Por la densidad de $\mathbb{Q}$, existen racionales $p,q$ con</p>
+    <div style="overflow-x: auto;">
+  \[
+      x-\varepsilon&lt;p&lt;x&lt;q&lt;x+\varepsilon.
+    \]
+</div>
+    <p>Entonces $x\in(p,q)\subseteq U$, por lo que $x$ pertenece a la unión indicada.</p>
+    <p>Finalmente, los pares $(p,q)$ utilizados forman un subconjunto de $\mathbb{Q}\times\mathbb{Q}$, que es numerable. Por ello intervienen, a lo sumo, una cantidad numerable de intervalos.</p>
+  </div>
+</div>
+
+<div class="teorema-box" id="borel-generadores-equivalentes">
+<h1 class="number-title-practica">Teorema</h1>
+<p><strong>Familias generadoras equivalentes.</strong></p>
+<p>Cada una de las siguientes familias genera $\mathcal B(\mathbb R)$. En los intervalos acotados, los extremos recorren $\mathbb R$ y satisfacen $a\lt b$.</p>
+<div style="overflow-x:auto;"><table><thead><tr><th scope="col">Familia</th><th scope="col">Elementos</th></tr></thead><tbody>
+<tr><td>$\mathcal C_1$</td><td>$(-\infty,b]$</td></tr>
+<tr><td>$\mathcal C_2$</td><td>$(a,b]$</td></tr>
+<tr><td>$\mathcal C_3$</td><td>$[a,b)$</td></tr>
+<tr><td>$\mathcal C_4$</td><td>$(a,b)$</td></tr>
+<tr><td>$\mathcal C_5$</td><td>$[a,b]$</td></tr>
+<tr><td>$\mathcal C_6$</td><td>$(a,\infty)$</td></tr>
+<tr><td>$\mathcal C_7$</td><td>$[a,\infty)$</td></tr>
+<tr><td>$\mathcal C_8$</td><td>$(-\infty,b)$</td></tr>
+</tbody></table></div>
+<p>También bastan las familias numerables</p><div style="overflow-x:auto;">\[
+\mathcal I_{\mathbb Q}=\{(p,q):p,q\in\mathbb Q,\ p\lt q\},\qquad
+\mathcal H_{\mathbb Q}=\{(-\infty,q]:q\in\mathbb Q\}.
+\]</div><div style="overflow-x:auto;">\[
+\sigma(\mathcal C_i)=\sigma(\mathcal I_{\mathbb Q})
+=\sigma(\mathcal H_{\mathbb Q})=\mathcal B(\mathbb R),\qquad i=1,\ldots,8.
+\]</div><button aria-controls="respuesta-018" class="respButton" type="button">Demostración</button>
+<div id="respuesta-018" class="resp-box"><p>Todos los generadores indicados son borelianos, por lo que cada $\sigma$-álgebra generada está contenida en $\mathcal B(\mathbb R)$. Para la inclusión contraria recuperaremos todos los abiertos o una familia ya identificada.</p>
+<p><strong>Intervalos abiertos y extremos racionales.</strong> Por el teorema anterior, todo abierto de $\mathbb R$ es una unión a lo sumo numerable de elementos de $\mathcal I_{\mathbb Q}$. Por minimalidad,</p><div style="overflow-x:auto;">\[
+\mathcal B(\mathbb R)\subseteq\sigma(\mathcal I_{\mathbb Q})
+\subseteq\sigma(\mathcal C_4)\subseteq\mathcal B(\mathbb R).
+\]</div><p><strong>Semiejes cerrados por la derecha.</strong> En $\sigma(\mathcal C_1)$ se tienen</p><div style="overflow-x:auto;">\[
+(-\infty,b)=\bigcup_{n=1}^{\infty}\left(-\infty,b-\frac1n\right],\qquad
+(a,b)=(-\infty,b)\setminus(-\infty,a].
+\]</div><p>Así se recuperan todos los intervalos abiertos, que generan Borel.</p>
+<p><strong>Intervalos semiabiertos y cerrados.</strong> Para $d=b-a\gt0$, usamos</p><div style="overflow-x:auto;">\[
+\begin{aligned}
+(-\infty,b]&amp;=\bigcup_{n=1}^{\infty}(b-n,b],\\
+(a,b)&amp;=\bigcup_{n=1}^{\infty}\left[a+\frac{d}{n+1},b\right),\\
+(a,b)&amp;=\bigcup_{n=1}^{\infty}\left[a+\frac{d}{n+2},b-\frac{d}{n+2}\right].
+\end{aligned}
+\]</div><p>La primera identidad recupera $\mathcal C_1$ a partir de $\mathcal C_2$; las otras recuperan $\mathcal C_4$ a partir de $\mathcal C_3$ y $\mathcal C_5$. En la última unión todos los intervalos tienen extremos distintos y cada punto de $(a,b)$ pertenece a alguno de ellos.</p>
+<p><strong>Los demás semiejes.</strong> Los complementos de elementos de $\mathcal C_6$ pertenecen a $\mathcal C_1$, y los de $\mathcal C_7$ a $\mathcal C_8$. A partir de $\mathcal C_8$ obtenemos $\mathcal C_1$ mediante</p><div style="overflow-x:auto;">\[
+(-\infty,b]=\bigcap_{n=1}^{\infty}\left(-\infty,b+\frac1n\right).
+\]</div><p><strong>Umbrales racionales.</strong> Para cualquier $b\in\mathbb R$,</p><div style="overflow-x:auto;">\[
+(-\infty,b]=\bigcap_{\substack{q\in\mathbb Q\\q\gt b}}(-\infty,q].
+\]</div><p>Si $x\leq b$, pertenece a todos los conjuntos de la intersección. Si $x\gt b$, la densidad de $\mathbb Q$ permite elegir $q$ con $b\lt q\lt x$, y entonces $x\notin(-\infty,q]$. La intersección es numerable porque se indexa por un subconjunto de $\mathbb Q$. Por tanto, $\sigma(\mathcal H_{\mathbb Q})$ contiene a $\mathcal C_1$ y coincide con Borel.</p></div>
+</div>
+
+<div class="observacion-box"><h2 class="title-observacion">Generación numerable y conexión con los $\pi$-sistemas</h2><p>La familia $\mathcal H_{\mathbb Q}$ es un $\pi$-sistema, pues</p><div style="overflow-x:auto;">\[
+(-\infty,p]\cap(-\infty,q]=(-\infty,\min\{p,q\}],\qquad p,q\in\mathbb Q.
+\]</div><p>Disponemos así de un $\pi$-sistema numerable que genera $\mathcal B(\mathbb R)$. También $\mathcal I_{\mathbb Q}$ es una familia generadora numerable. Esto significa que Borel es <strong>numerablemente generada</strong>, no que sea numerable: contiene un conjunto distinto $\{x\}$ para cada $x\in\mathbb R$.</p></div>
+
+<h1 class="page-subtitle">Conjuntos $F_\sigma$ y $G_\delta$</h1>
+
+<div class="definicion-box">
+  <h1 class="number-title-practica">Definición</h1>
+  <p>Un conjunto es de tipo <b>$F_\sigma$</b> si es una unión numerable de conjuntos cerrados. Es de tipo <b>$G_\delta$</b> si es una intersección numerable de conjuntos abiertos.</p>
+  <p>Esto es, para cerrados $F_n$ y abiertos $U_n$, se consideran las formas</p>
+  <div style="overflow-x: auto;">
+  \[
+    A=\bigcup_{n=1}^{\infty}F_n,
+    \qquad
+    B=\bigcap_{n=1}^{\infty}U_n.
+  \]
+</div>
+  <p>Todos los conjuntos $F_\sigma$ y todos los conjuntos $G_\delta$ son borelianos. Además, por las leyes de De Morgan, el complemento de un $F_\sigma$ es un $G_\delta$, y recíprocamente.</p>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p>La escritura $\mathbb{Q}=\bigcup_{n\geq1}\{q_n\}$ muestra que $\mathbb{Q}$ es de tipo $F_\sigma$, pues cada conjunto $\{q_n\}$ es cerrado. Por tanto,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{R}\setminus\mathbb{Q}
+    =\bigcap_{n=1}^{\infty}\bigl(\mathbb{R}\setminus\{q_n\}\bigr)
+  \]
+</div>
+  <p>es de tipo $G_\delta$.</p>
+</div>
+
+<h1 class="page-subtitle">Borelianos en un espacio muestral restringido</h1>
+
+<div class="definicion-box" id="borel-relativa">
+<h1 class="number-title-practica">Definición</h1>
+<p><strong>Topología relativa.</strong></p>
+<p>Para un subconjunto no vacío $E\subseteq\mathbb R$, la <strong>topología relativa</strong> es</p><div style="overflow-x:auto;">\[
+\tau_E=\{E\cap U:U\text{ es abierto en }\mathbb R\}.
+\]</div><p>Sus elementos son los <strong>abiertos relativos a $E$</strong>. La $\sigma$-álgebra $\mathcal B(E)=\sigma(\tau_E)$ es la de Borel del espacio topológico relativo.</p>
+</div>
+
+<div class="teorema-box">
+<h1 class="number-title-practica">Proposición</h1>
+<p><strong>La $\sigma$-álgebra de Borel relativa es la traza.</strong></p>
+<p>Para cualquier $E\subseteq\mathbb R$ no vacío,</p><div style="overflow-x:auto;">\[
+\mathcal B(E)=\{E\cap B:B\in\mathcal B(\mathbb R)\}.
+\]</div><p>Esta familia se llama <strong>traza</strong> de $\mathcal B(\mathbb R)$ sobre $E$. Sus elementos son subconjuntos de $E$ y sus complementos se toman respecto de $E$. Si además $E\in\mathcal B(\mathbb R)$, entonces</p><div style="overflow-x:auto;">\[
+\mathcal B(E)=\{A\in\mathcal B(\mathbb R):A\subseteq E\}.
+\]</div><button aria-controls="respuesta-019" class="respButton" type="button">Demostración</button>
+<div id="respuesta-019" class="resp-box"><p>Llamemos $\mathcal T$ a la familia del lado derecho de la primera igualdad. Contiene a $E=E\cap\mathbb R$. Para $A=E\cap B$, se cumple $E\setminus A=E\cap B^c\in\mathcal T$. Además,</p><div style="overflow-x:auto;">\[
+\bigcup_{n\geq1}(E\cap B_n)=E\cap\left(\bigcup_{n\geq1}B_n\right)\in\mathcal T.
+\]</div><p>Así, $\mathcal T$ es una $\sigma$-álgebra sobre $E$. Como contiene todos los abiertos relativos, $\mathcal B(E)\subseteq\mathcal T$.</p><p>Para la otra inclusión, la familia $\mathcal G=\{B\subseteq\mathbb R:E\cap B\in\mathcal B(E)\}$ es una $\sigma$-álgebra sobre $\mathbb R$, por las mismas identidades. Contiene todos los abiertos de $\mathbb R$ y, por minimalidad, contiene a $\mathcal B(\mathbb R)$. Por tanto, $\mathcal T\subseteq\mathcal B(E)$.</p><p>Finalmente, si $E$ es boreliano en $\mathbb R$, cada $E\cap B$ también es boreliano en $\mathbb R$ y está contenido en $E$. Recíprocamente, si $A$ es boreliano y $A\subseteq E$, entonces $A=E\cap A\in\mathcal B(E)$.</p></div>
+</div>
+
+<div class="ejemplo-box">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Vida útil de un componente.</b></p>
+  <p>Si el resultado del experimento es una duración no negativa, podemos elegir $E=[0,\infty)$ como espacio muestral y $\mathcal{B}(E)$ como familia de eventos medibles.</p>
+  <p>Para $t\geq0$, el evento «la duración no supera $t$» es</p>
+  <div style="overflow-x: auto;">
+  \[
+    E\cap(-\infty,t]=[0,t].
+  \]
+</div>
+  <p>Su complemento dentro del espacio muestral es $(t,\infty)$. Para $0\leq a&lt;b$, el evento «la duración es mayor que $a$ y no supera $b$» es $(a,b]$. Todos estos conjuntos pertenecen a $\mathcal{B}(E)$.</p>
+  <p>Si $t&lt;0$, el evento $E\cap(-\infty,t]$ es vacío. Esta distinción mantiene los eventos dentro del espacio muestral elegido.</p>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Abierto relativo y abierto de $\mathbb{R}$.</b> Un conjunto $V\subseteq E$ es abierto relativo a $E$ si $V=E\cap U$ para algún abierto $U$ de $\mathbb{R}$.</p>
+  <p>Por ejemplo, $[0,1)$ es abierto relativo a $E=[0,\infty)$, ya que</p>
+  <div style="overflow-x: auto;">
+  \[
+    [0,1)=E\cap(-1,1).
+  \]
+</div>
+  <p>En cambio, $[0,1)$ no es abierto en $\mathbb{R}$. La proposición anterior identifica la traza con la $\sigma$-álgebra generada por los abiertos relativos. En los ejercicios retomaremos esta igualdad.</p>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Alcance de la construcción.</b></p>
+  <ol>
+    <li>Las uniones y las intersecciones numerables de borelianos siempre son borelianas.</li>
+    <li>Una unión no numerable puede ser boreliana; por ejemplo, $\mathbb{R}$ es la unión de todos sus conjuntos de un solo elemento. Los axiomas de $\sigma$-álgebra no garantizan el cierre bajo todas las uniones no numerables.</li>
+    <li>Existen subconjuntos de $\mathbb{R}$ que no son borelianos. En particular, $\mathcal{B}(\mathbb{R})\neq\mathcal{P}(\mathbb{R})$. La demostración de esta existencia requiere herramientas adicionales y queda fuera del desarrollo de esta sección.</li>
+  </ol>
+</div>
+
+</article>
+
+</main>
+</body>
+</html>
