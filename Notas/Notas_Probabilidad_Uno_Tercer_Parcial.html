@@ -1361,9 +1361,2577 @@ B_n=A_n\setminus\bigcup_{k=1}^{n-1}A_k.
 
 <h1 class="page-title" id="pm-continuidad">Continuidad de la probabilidad</h1>
 
+
+
 <div class="info-box">
 <p>Ya estudiamos límites de sucesiones de conjuntos. La aditividad numerable permite relacionar ciertos límites de eventos con límites de sus probabilidades.</p>
 </div>
+
+
+<!--
+  Insertar esta sección antes de:
+  "Límites de eventos y sus probabilidades".
+-->
+
+<section id="sr-limites-sucesiones-reales">
+
+  <h1 class="page-title">
+    Límite inferior y límite superior de una sucesión real
+  </h1>
+
+  <div class="nota-box">
+    <h2>Introducción</h2>
+
+    <p>
+      Una sucesión puede oscilar entre distintos valores y no tener un
+      límite ordinario. El <strong>límite inferior</strong> y el
+      <strong>límite superior</strong> permiten describir sus niveles
+      extremos de comportamiento a largo plazo.
+    </p>
+
+    <p>
+      Para definirlos estudiaremos las cotas de las
+      <strong>colas de la sucesión</strong>, es decir, de los términos
+      que permanecen después de omitir una cantidad finita de términos
+      iniciales.
+    </p>
+
+    <p>
+      En probabilidad aplicaremos estas ideas a la sucesión numérica
+      $p_n=\mathbb{P}(A_n)$. Como $0\leq p_n\leq1$, esta sucesión siempre
+      es acotada.
+    </p>
+
+    <p>
+      Desarrollaremos primero el caso de sucesiones acotadas.
+      Posteriormente extenderemos las definiciones a sucesiones no
+      acotadas, cuyos límites inferior o superior pueden ser infinitos.
+    </p>
+  </div>
+
+  <h1 class="page-subtitle">
+    Herramientas previas
+  </h1>
+
+  <div class="definicion-box">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Sucesiones reales, acotación y convergencia.</strong></p>
+
+    <p>
+      Una <strong>sucesión real</strong> es una función
+      $x:\mathbb{N}\to\mathbb{R}$, cuyo valor en $n$ se escribe $x_n$.
+      Se denota por $(x_n)_{n\geq1}$.
+    </p>
+
+    <p>
+      La sucesión es <strong>acotada</strong> si existen
+      $a,b\in\mathbb{R}$ tales que
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        a\leq x_n\leq b
+        \qquad\text{para todo }n\geq1.
+      \]
+    </div>
+
+    <p>
+      Decimos que $x_n$ converge a $\ell\in\mathbb{R}$, y escribimos
+      $x_n\to\ell$, si
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \forall\varepsilon>0\;
+        \exists N\in\mathbb{N}\;
+        \forall n\geq N:
+        \quad |x_n-\ell|<\varepsilon.
+      \]
+    </div>
+
+    <p>
+      Es <strong>creciente</strong> si $x_n\leq x_{n+1}$ para todo $n$,
+      y <strong>decreciente</strong> si $x_{n+1}\leq x_n$ para todo $n$.
+      Las desigualdades pueden ser igualdades.
+    </p>
+  </div>
+
+  <div class="notacion-box">
+    <h2 class="title-notacion">Notación</h2>
+    <p><strong>A partir de cierto índice e infinitas veces.</strong></p>
+
+    <ul>
+      <li>
+        Una propiedad se cumple <strong>a partir de cierto índice</strong>
+        si existe $N$ tal que se cumple para todo $n\geq N$.
+        También se dice que se cumple salvo una cantidad finita de índices.
+      </li>
+
+      <li>
+        Se cumple <strong>para infinitos índices</strong> si, para todo
+        $N$, existe algún $n\geq N$ que la cumple.
+      </li>
+    </ul>
+
+    <p>
+      Estas expresiones tienen significados diferentes. Por ejemplo,
+      $(-1)^n=1$ para infinitos índices, pero no para todos los índices
+      a partir de algún momento.
+    </p>
+  </div>
+
+  <div class="definicion-box">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Supremo e ínfimo.</strong></p>
+
+    <p>
+      Sea $S\subseteq\mathbb{R}$ no vacío. Un número $M$ es una
+      <strong>cota superior</strong> de $S$ si $s\leq M$ para todo
+      $s\in S$. El <strong>supremo</strong> de $S$, denotado
+      $\sup S$, es su menor cota superior.
+    </p>
+
+    <p>
+      Una <strong>cota inferior</strong> de $S$ es un número $m$ tal
+      que $m\leq s$ para todo $s\in S$. El <strong>ínfimo</strong>
+      de $S$, denotado $\inf S$, es su mayor cota inferior.
+    </p>
+
+    <p>
+      La propiedad de completitud de $\mathbb{R}$ garantiza que todo
+      conjunto no vacío y acotado superiormente tiene supremo real.
+      Análogamente, si está acotado inferiormente, tiene ínfimo real.
+    </p>
+
+    <p>
+      El máximo y el mínimo, cuando existen, deben pertenecer al
+      conjunto. El supremo y el ínfimo pueden no pertenecer a él.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-aproximacion-extremos">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Aproximación al supremo y al ínfimo.</strong></p>
+
+    <p>
+      Si $S$ es no vacío y acotado, y
+      $\alpha=\inf S$, $\beta=\sup S$, entonces para todo
+      $\varepsilon>0$ existen $s,t\in S$ tales que
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \alpha\leq s<\alpha+\varepsilon,
+        \qquad
+        \beta-\varepsilon<t\leq\beta.
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-aproximacion">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-aproximacion">
+      <p>
+        Si no existiera $s\in S$ con $s\lt\alpha+\varepsilon$,
+        el número $\alpha+\varepsilon$ sería una cota inferior de
+        $S$ mayor que $\alpha$. Esto contradice que $\alpha$ sea
+        la mayor cota inferior.
+      </p>
+
+      <p>
+        Análogamente, si todos los elementos de $S$ fueran menores
+        o iguales que $\beta-\varepsilon$, este número sería una
+        cota superior menor que $\beta$, contradiciendo la
+        definición de supremo.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>Las cotas extremas pueden no alcanzarse.</strong></p>
+
+    <p>
+      Para $S=\{1/n:n\geq1\}$ se tiene
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \inf S=0,
+        \qquad
+        \sup S=1.
+      \]
+    </div>
+
+    <p>
+      El conjunto tiene máximo $1$, pero no tiene mínimo:
+      $0$ no pertenece a $S$.
+    </p>
+
+    <p>
+      Para $T=\{1-1/n:n\geq1\}$ también se tiene
+      $\inf T=0$ y $\sup T=1$. En este caso hay mínimo $0$,
+      pero no hay máximo.
+    </p>
+
+    <p>
+      Por tanto, al calcular un ínfimo o un supremo no debemos
+      suponer que alguno de los términos lo alcanza.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-convergencia-monotona">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Convergencia monótona de sucesiones reales.</strong></p>
+
+    <ol>
+      <li>
+        Si $(z_n)$ es creciente y acotada superiormente, entonces
+        \[
+          \lim_{n\to\infty}z_n=\sup_{n\geq1}z_n.
+        \]
+      </li>
+
+      <li>
+        Si $(z_n)$ es decreciente y acotada inferiormente, entonces
+        \[
+          \lim_{n\to\infty}z_n=\inf_{n\geq1}z_n.
+        \]
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-convergencia-monotona">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-convergencia-monotona">
+      <p>
+        <strong>Caso creciente.</strong>
+        Sea $s=\sup_{n\geq1}z_n$. Dado $\varepsilon>0$, la propiedad
+        de aproximación al supremo proporciona un índice $N$ con
+        $s-\varepsilon\lt z_N\leq s$.
+      </p>
+
+      <p>
+        Para todo $n\geq N$, la monotonía da
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          s-\varepsilon<z_N\leq z_n\leq s.
+        \]
+      </div>
+
+      <p>
+        En consecuencia, $|z_n-s|\lt\varepsilon$ para todo
+        $n\geq N$, lo que demuestra que $z_n\to s$.
+      </p>
+
+      <p>
+        <strong>Caso decreciente.</strong>
+        Sea $t=\inf_{n\geq1}z_n$. Elegimos $N$ tal que
+        $t\leq z_N\lt t+\varepsilon$. Para todo $n\geq N$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          t\leq z_n\leq z_N<t+\varepsilon.
+        \]
+      </div>
+
+      <p>
+        Por tanto, $|z_n-t|\lt\varepsilon$ y $z_n\to t$.
+      </p>
+    </div>
+  </div>
+
+  <h1 class="page-subtitle">
+    Colas de una sucesión y definiciones
+  </h1>
+
+  <div class="definicion-box" id="sr-colas">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Colas e ínfimos y supremos de las colas.</strong></p>
+
+    <p>
+      Sea $(x_n)$ una sucesión real acotada. Para cada $m\geq1$,
+      la <strong>cola que comienza en $m$</strong> está formada
+      por los términos $x_m,x_{m+1},\ldots$.
+    </p>
+
+    <p>
+      Denotamos por $T_m$ el conjunto de los valores de esa cola
+      y definimos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        T_m=\{x_n:n\geq m\},
+        \qquad
+        \alpha_m=\inf_{n\geq m}x_n,
+        \qquad
+        \beta_m=\sup_{n\geq m}x_n.
+      \]
+    </div>
+
+    <p>
+      La notación $\inf_{n\geq m}x_n$ significa $\inf T_m$.
+      No significa que exista un término de la cola igual a ese
+      ínfimo. Lo mismo se aplica al supremo.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-monotonia-colas">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Monotonía de las cotas de las colas.</strong></p>
+
+    <p>
+      Para cada $m\geq1$,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \alpha_m\leq\alpha_{m+1},
+        \qquad
+        \beta_{m+1}\leq\beta_m.
+      \]
+    </div>
+
+    <p>
+      Además, para todo $n\geq m$,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \alpha_m\leq x_n\leq\beta_m.
+      \]
+    </div>
+
+    <p>
+      Si $a\leq x_n\leq b$ para todo $n$, entonces
+      $a\leq\alpha_m\leq\beta_m\leq b$ para todo $m$.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-monotonia-colas">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-monotonia-colas">
+      <p>
+        Como $T_{m+1}\subseteq T_m$, toda cota inferior de $T_m$
+        también es una cota inferior de $T_{m+1}$. La mayor cota
+        inferior del conjunto más pequeño puede aumentar, pero
+        no disminuir. Por ello,
+        $\alpha_m\leq\alpha_{m+1}$.
+      </p>
+
+      <p>
+        Análogamente, toda cota superior de $T_m$ también lo es
+        de $T_{m+1}$. El menor de los valores que sirven como
+        cotas superiores puede disminuir, pero no aumentar:
+        $\beta_{m+1}\leq\beta_m$.
+      </p>
+
+      <p>
+        Las otras desigualdades se siguen de que $\alpha_m$ y
+        $\beta_m$ son, respectivamente, una cota inferior y una
+        cota superior de todos los términos de la cola.
+      </p>
+    </div>
+  </div>
+
+  <div class="definicion-box" id="sr-definicion-liminf-limsup">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Límite inferior y límite superior.</strong></p>
+
+    <p>
+      Para una sucesión real acotada $(x_n)$, se define su
+      <strong>límite inferior</strong> mediante
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \boxed{
+          \liminf_{n\to\infty}x_n
+          =\sup_{m\geq1}\inf_{n\geq m}x_n.
+        }
+      \]
+    </div>
+
+    <p>
+      Su <strong>límite superior</strong> se define mediante
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \boxed{
+          \limsup_{n\to\infty}x_n
+          =\inf_{m\geq1}\sup_{n\geq m}x_n.
+        }
+      \]
+    </div>
+
+    <p>
+      Ambas cantidades son números reales. En lo sucesivo
+      utilizaremos la notación
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        L=\liminf_{n\to\infty}x_n,
+        \qquad
+        U=\limsup_{n\to\infty}x_n.
+      \]
+    </div>
+  </div>
+
+  <div class="teorema-box" id="sr-representacion">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Representación mediante límites y cotas generales.</strong></p>
+
+    <p>
+      Para toda sucesión real acotada,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \lim_{m\to\infty}\inf_{n\geq m}x_n
+          &amp;=\sup_{m\geq1}\inf_{n\geq m}x_n
+          =\liminf_{n\to\infty}x_n,\\
+          \lim_{m\to\infty}\sup_{n\geq m}x_n
+          &amp;=\inf_{m\geq1}\sup_{n\geq m}x_n
+          =\limsup_{n\to\infty}x_n.
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      También se cumple
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \inf_{n\geq1}x_n
+        \leq L
+        \leq U
+        \leq\sup_{n\geq1}x_n.
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-representacion">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-representacion">
+      <p>
+        La sucesión $(\alpha_m)$ es creciente y acotada superiormente.
+        Por el teorema de convergencia monótona,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \lim_{m\to\infty}\alpha_m
+          =\sup_{m\geq1}\alpha_m=L.
+        \]
+      </div>
+
+      <p>
+        La sucesión $(\beta_m)$ es decreciente y acotada inferiormente.
+        Por el mismo teorema,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \lim_{m\to\infty}\beta_m
+          =\inf_{m\geq1}\beta_m=U.
+        \]
+      </div>
+
+      <p>
+        Para cada $m$ tenemos
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \inf_{n\geq1}x_n
+          \leq\alpha_m
+          \leq\beta_m
+          \leq\sup_{n\geq1}x_n.
+        \]
+      </div>
+
+      <p>
+        Tomando límites cuando $m\to\infty$ obtenemos las
+        cotas anunciadas.
+      </p>
+    </div>
+  </div>
+
+  <div class="observacion-box">
+    <h2 class="title-observacion">Observación</h2>
+    <p><strong>Definiciones y resultados que deben justificarse.</strong></p>
+
+    <p>
+      En esta sección adoptamos como <strong>definiciones</strong>
+      el supremo de los ínfimos de las colas y el ínfimo de sus
+      supremos.
+    </p>
+
+    <p>
+      La existencia de los límites de $(\alpha_m)$ y $(\beta_m)$,
+      y su igualdad con esas cantidades, se obtiene mediante el
+      <strong>teorema de convergencia monótona</strong>.
+    </p>
+
+    <p>
+      También es posible definir $\liminf$ y $\limsup$ mediante
+      los límites de las cotas de las colas, pero antes debe
+      justificarse que esos límites existen.
+    </p>
+
+    <p>
+      La sucesión original $(x_n)$ no necesita ser monótona.
+      Las sucesiones que siempre son monótonas son
+      $(\alpha_m)$ y $(\beta_m)$.
+    </p>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>Una sucesión oscilante entre cero y uno.</strong></p>
+
+    <p>
+      Para $k\geq1$, consideremos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        p_{2k-1}=\frac14-\frac1{8k},
+        \qquad
+        p_{2k}=\frac34+\frac1{8k}.
+      \]
+    </div>
+
+    <p>
+      Los términos impares crecen hacia $1/4$ y los términos
+      pares decrecen hacia $3/4$. Las primeras cotas de las
+      colas son las siguientes:
+    </p>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">$m$</th>
+            <th scope="col">$\alpha_m=\inf_{n\geq m}p_n$</th>
+            <th scope="col">$\beta_m=\sup_{n\geq m}p_n$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$1$</td>
+            <td>$1/8$</td>
+            <td>$7/8$</td>
+          </tr>
+          <tr>
+            <td>$2$</td>
+            <td>$3/16$</td>
+            <td>$7/8$</td>
+          </tr>
+          <tr>
+            <td>$3$</td>
+            <td>$3/16$</td>
+            <td>$13/16$</td>
+          </tr>
+          <tr>
+            <td>$4$</td>
+            <td>$5/24$</td>
+            <td>$13/16$</td>
+          </tr>
+          <tr>
+            <td>$5$</td>
+            <td>$5/24$</td>
+            <td>$19/24$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      En cada cola, el menor valor es su primer término impar
+      y el mayor es su primer término par. En consecuencia,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf_{n\to\infty}p_n=\frac14,
+        \qquad
+        \limsup_{n\to\infty}p_n=\frac34.
+      \]
+    </div>
+
+    <p>
+      La sucesión $(p_n)$ no converge, aunque las sucesiones
+      de cotas de sus colas sí convergen.
+    </p>
+  </div>
+
+  <h1 class="page-subtitle">
+    Interpretación y criterio de convergencia
+  </h1>
+
+  <div class="teorema-box" id="sr-caracterizacion-epsilon">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Caracterización mediante desigualdades.</strong></p>
+
+    <p>
+      Sea $(x_n)$ una sucesión real acotada. Un número $L$ es
+      su límite inferior si y solo si, para todo $\varepsilon>0$,
+      se cumplen ambas condiciones:
+    </p>
+
+    <ol>
+      <li>
+        $x_n>L-\varepsilon$ para todo $n$ suficientemente grande.
+      </li>
+      <li>
+        $x_n\lt L+\varepsilon$ para infinitos índices $n$.
+      </li>
+    </ol>
+
+    <p>
+      Análogamente, un número $U$ es su límite superior si y
+      solo si, para todo $\varepsilon>0$:
+    </p>
+
+    <ol>
+      <li>
+        $x_n\lt U+\varepsilon$ para todo $n$ suficientemente grande.
+      </li>
+      <li>
+        $x_n>U-\varepsilon$ para infinitos índices $n$.
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-caracterizacion">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-caracterizacion">
+      <p>
+        Supongamos que $L=\liminf x_n$. Como $\alpha_m\to L$,
+        para algún $m$ se cumple $\alpha_m>L-\varepsilon$.
+        Entonces, para todo $n\geq m$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          x_n\geq\alpha_m>L-\varepsilon.
+        \]
+      </div>
+
+      <p>
+        Si hubiera solamente una cantidad finita de índices
+        con $x_n\lt L+\varepsilon$, alguna cola satisfaría
+        $x_n\geq L+\varepsilon$ en todos sus términos.
+        Su ínfimo sería al menos $L+\varepsilon$, contradiciendo
+        que $L$ es el supremo de los ínfimos de las colas.
+      </p>
+
+      <p>
+        Recíprocamente, supongamos que un número $\ell$ satisface
+        ambas condiciones. La primera implica que el ínfimo de
+        alguna cola es al menos $\ell-\varepsilon$, de modo que
+        $\liminf x_n\geq\ell-\varepsilon$.
+      </p>
+
+      <p>
+        La segunda asegura que toda cola contiene un término
+        menor que $\ell+\varepsilon$. Así, todos los ínfimos de
+        las colas son menores que $\ell+\varepsilon$ y
+        $\liminf x_n\leq\ell+\varepsilon$.
+      </p>
+
+      <p>
+        Como esto vale para todo $\varepsilon>0$, obtenemos
+        $\liminf x_n=\ell$.
+      </p>
+
+      <p>
+        Para el límite superior se procede de manera análoga.
+        Como $\beta_m\to U$, los términos quedan finalmente por
+        debajo de $U+\varepsilon$. Si solo hubiera una cantidad
+        finita de términos mayores que $U-\varepsilon$, el
+        supremo de alguna cola sería a lo sumo
+        $U-\varepsilon$, lo cual es imposible.
+      </p>
+
+      <p>
+        En el recíproco, las dos condiciones para un número $u$
+        permiten acotar $\limsup x_n$ entre
+        $u-\varepsilon$ y $u+\varepsilon$.
+        Al hacer $\varepsilon\downarrow0$, se obtiene
+        $\limsup x_n=u$.
+      </p>
+    </div>
+  </div>
+
+  <div class="observacion-box">
+    <h2 class="title-observacion">Observación</h2>
+    <p><strong>Cómo interpretar los niveles extremos.</strong></p>
+
+    <p>
+      Los términos quedan finalmente por encima de cualquier
+      número menor que $L$, pero vuelven por debajo de cualquier
+      número mayor que $L$ infinitas veces.
+    </p>
+
+    <p>
+      Respecto de $U$, quedan finalmente por debajo de cualquier
+      número mayor que $U$, pero superan cualquier número menor
+      que $U$ infinitas veces.
+    </p>
+
+    <p>
+      No se afirma que los términos sean finalmente mayores o
+      iguales que $L$, ni menores o iguales que $U$. Por ejemplo,
+      $x_n=1+1/n$ tiene límite superior $1$, aunque todos sus
+      términos son mayores que $1$.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-criterio-convergencia">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Criterio de convergencia.</strong></p>
+
+    <p>
+      Para una sucesión real acotada $(x_n)$ y un número
+      $\ell\in\mathbb{R}$,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        x_n\longrightarrow\ell
+        \quad\Longleftrightarrow\quad
+        \liminf_{n\to\infty}x_n
+        =\limsup_{n\to\infty}x_n
+        =\ell.
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-criterio-convergencia">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-criterio-convergencia">
+      <p>
+        Si $x_n\to\ell$, dado $\varepsilon>0$ todos los términos
+        de una cola quedan entre $\ell-\varepsilon$ y
+        $\ell+\varepsilon$. Las cotas de las colas posteriores
+        también quedan en ese intervalo cerrado. Por ello,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \ell-\varepsilon
+          \leq L
+          \leq U
+          \leq\ell+\varepsilon.
+        \]
+      </div>
+
+      <p>
+        Como esto vale para todo $\varepsilon>0$, resulta
+        $L=U=\ell$.
+      </p>
+
+      <p>
+        Si $L=U=\ell$, la caracterización anterior proporciona
+        un índice desde el cual $x_n>\ell-\varepsilon$ y otro
+        desde el cual $x_n\lt\ell+\varepsilon$.
+        Tomando el mayor de los dos, obtenemos
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \ell-\varepsilon<x_n<\ell+\varepsilon,
+        \]
+      </div>
+
+      <p>
+        para todo índice posterior. Esto significa que
+        $x_n\to\ell$.
+      </p>
+    </div>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Cambiar una cantidad finita de términos.</strong></p>
+
+    <p>
+      Si dos sucesiones reales acotadas $(x_n)$ y $(y_n)$
+      coinciden a partir de cierto índice, entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf_{n\to\infty}x_n
+        =\liminf_{n\to\infty}y_n,
+        \qquad
+        \limsup_{n\to\infty}x_n
+        =\limsup_{n\to\infty}y_n.
+      \]
+    </div>
+
+    <p>
+      En particular, eliminar una cantidad finita de términos
+      iniciales no cambia ninguno de estos valores.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-cambios-finitos">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-cambios-finitos">
+      <p>
+        Desde el índice en el que ambas sucesiones coinciden,
+        sus colas tienen los mismos valores y, por tanto, los
+        mismos ínfimos y supremos. Las sucesiones de cotas
+        coinciden desde ese índice y tienen los mismos límites.
+      </p>
+
+      <p>
+        Eliminar un prefijo finito equivale a comenzar a
+        considerar las colas desde un índice posterior.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>Ejemplos básicos.</strong></p>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Sucesión</th>
+            <th scope="col">$\liminf x_n$</th>
+            <th scope="col">$\limsup x_n$</th>
+            <th scope="col">Justificación</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>$x_n=1/n$</td>
+            <td>$0$</td>
+            <td>$0$</td>
+            <td>
+              $\inf_{n\geq m}x_n=0$ y
+              $\sup_{n\geq m}x_n=1/m$.
+            </td>
+          </tr>
+
+          <tr>
+            <td>$x_n=1-1/n$</td>
+            <td>$1$</td>
+            <td>$1$</td>
+            <td>
+              $\inf_{n\geq m}x_n=1-1/m$ y
+              $\sup_{n\geq m}x_n=1$.
+            </td>
+          </tr>
+
+          <tr>
+            <td>$x_n=(-1)^n$</td>
+            <td>$-1$</td>
+            <td>$1$</td>
+            <td>Toda cola contiene ambos valores.</td>
+          </tr>
+
+          <tr>
+            <td>$x_n=2+(-1)^n/n$</td>
+            <td>$2$</td>
+            <td>$2$</td>
+            <td>$|x_n-2|=1/n\to0$.</td>
+          </tr>
+
+          <tr>
+            <td>
+              $x_1=100$ y $x_n=1/n$ para $n\geq2$.
+            </td>
+            <td>$0$</td>
+            <td>$0$</td>
+            <td>
+              El primer término no altera el comportamiento límite.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      En la última fila, $\sup_{n\geq1}x_n=100$, pero
+      $\limsup x_n=0$. El supremo de toda la sucesión y su
+      límite superior describen cosas distintas.
+    </p>
+  </div>
+
+  <h1 class="page-subtitle">
+    Comparaciones y operaciones
+  </h1>
+
+  <div class="teorema-box" id="sr-orden">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Conservación del orden.</strong></p>
+
+    <p>
+      Sean $(x_n)$ y $(y_n)$ sucesiones reales acotadas.
+      Si $x_n\leq y_n$ para todo $n$ suficientemente grande,
+      entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \liminf_{n\to\infty}x_n
+          &amp;\leq\liminf_{n\to\infty}y_n,\\
+          \limsup_{n\to\infty}x_n
+          &amp;\leq\limsup_{n\to\infty}y_n.
+        \end{aligned}
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-orden">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-orden">
+      <p>
+        Omitimos los primeros términos hasta que se cumpla
+        $x_n\leq y_n$. Para cada cola posterior,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \inf_{n\geq m}x_n
+          \leq\inf_{n\geq m}y_n,
+          \qquad
+          \sup_{n\geq m}x_n
+          \leq\sup_{n\geq m}y_n.
+        \]
+      </div>
+
+      <p>
+        En efecto, el ínfimo de la cola de los $x_n$ es menor
+        o igual que cada $x_n$ y, por tanto, que cada $y_n$.
+        Es entonces una cota inferior de la cola de los $y_n$
+        y no puede superar a su ínfimo.
+      </p>
+
+      <p>
+        Análogamente, el supremo de la cola de los $y_n$ es
+        una cota superior de la cola de los $x_n$.
+        Tomando límites en $m$ obtenemos el resultado.
+      </p>
+    </div>
+  </div>
+
+  <div class="teorema-box" id="sr-cotas-convergentes">
+    <h1 class="number-title-practica">Corolario</h1>
+    <p><strong>Cotas dadas por sucesiones convergentes.</strong></p>
+
+    <p>
+      Si $(x_n)$ es acotada y
+      $a_n\leq x_n\leq b_n$ a partir de cierto índice,
+      con $a_n\to a$ y $b_n\to b$, entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        a
+        \leq\liminf_{n\to\infty}x_n
+        \leq\limsup_{n\to\infty}x_n
+        \leq b.
+      \]
+    </div>
+
+    <p>
+      En particular, si $a=b=\ell$, entonces $x_n\to\ell$.
+      También podemos utilizar cada cota por separado:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          x_n\leq b_n,\quad b_n\to b
+          &amp;\ \Longrightarrow\
+          \limsup_{n\to\infty}x_n\leq b,\\
+          a_n\leq x_n,\quad a_n\to a
+          &amp;\ \Longrightarrow\
+          a\leq\liminf_{n\to\infty}x_n.
+        \end{aligned}
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-cotas-convergentes">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-cotas-convergentes">
+      <p>
+        Aplicamos la conservación del orden y usamos que los
+        límites inferior y superior de una sucesión convergente
+        coinciden con su límite.
+      </p>
+
+      <p>
+        Cuando ambas cotas convergen a $\ell$, el límite
+        inferior y el superior de $(x_n)$ deben coincidir
+        con $\ell$. El criterio de convergencia concluye la prueba.
+      </p>
+    </div>
+  </div>
+
+  <div class="observacion-box">
+    <h2 class="title-observacion">Observación</h2>
+    <p><strong>Una comparación que no se puede deducir.</strong></p>
+
+    <p>
+      De $x_n\leq y_n$ no se sigue necesariamente que
+      $\limsup x_n\leq\liminf y_n$.
+    </p>
+
+    <p>
+      Basta tomar $x_n=y_n=(-1)^n$. La desigualdad entre los
+      términos se cumple, pero $\limsup x_n=1$ y
+      $\liminf y_n=-1$.
+    </p>
+
+    <p>
+      Las comparaciones del resultado anterior conservan
+      el mismo tipo de límite.
+    </p>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Traslaciones y multiplicación por constantes.</strong></p>
+
+    <p>
+      Sea $(x_n)$ acotada, con límites inferior y superior
+      $L$ y $U$, respectivamente. Para $a\in\mathbb{R}$,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf(x_n+a)=L+a,
+        \qquad
+        \limsup(x_n+a)=U+a.
+      \]
+    </div>
+
+    <p>
+      Si $c>0$, entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf(c\,x_n)=cL,
+        \qquad
+        \limsup(c\,x_n)=cU.
+      \]
+    </div>
+
+    <p>
+      Si $c\lt0$, el orden se invierte:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf(c\,x_n)=cU,
+        \qquad
+        \limsup(c\,x_n)=cL.
+      \]
+    </div>
+
+    <p>
+      Si $c=0$, ambos límites son cero.
+      En particular,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \boxed{\liminf(-x_n)=-\limsup x_n},
+        \qquad
+        \boxed{\limsup(-x_n)=-\liminf x_n}.
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-operaciones-afines">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-operaciones-afines">
+      <p>
+        En cada cola, sumar $a$ suma $a$ al ínfimo y al
+        supremo. Multiplicar por una constante positiva
+        conserva el orden, mientras que una constante negativa
+        intercambia las cotas inferiores y superiores.
+      </p>
+
+      <p>
+        Por ejemplo, si $c\lt0$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \inf_{n\geq m}(c\,x_n)
+          =c\,\sup_{n\geq m}x_n.
+        \]
+      </div>
+
+      <p>
+        Tomando límites en las identidades correspondientes
+        a los ínfimos y supremos de las colas obtenemos
+        las fórmulas.
+      </p>
+    </div>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Cotas para la suma y perturbaciones convergentes.</strong></p>
+
+    <p>
+      Para dos sucesiones reales acotadas $(x_n)$ y $(y_n)$,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \liminf x_n+\liminf y_n
+          &amp;\leq\liminf(x_n+y_n)\\
+          &amp;\leq\limsup(x_n+y_n)\\
+          &amp;\leq\limsup x_n+\limsup y_n.
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Si, además, $y_n\to b$, entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \liminf(x_n+y_n)&amp;=\liminf x_n+b,\\
+          \limsup(x_n+y_n)&amp;=\limsup x_n+b.
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      En consecuencia, si $x_n-y_n\to0$, ambas sucesiones
+      tienen los mismos límites inferior y superior.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-sumas">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-sumas">
+      <p>
+        Para todo $j\geq m$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \begin{aligned}
+            \inf_{n\geq m}x_n+\inf_{n\geq m}y_n
+            &amp;\leq x_j+y_j\\
+            &amp;\leq
+            \sup_{n\geq m}x_n+\sup_{n\geq m}y_n.
+          \end{aligned}
+        \]
+      </div>
+
+      <p>
+        La expresión de la izquierda es una cota inferior de
+        la cola de la suma y la de la derecha es una cota
+        superior. Tomando los ínfimos o supremos correspondientes
+        y después límites en $m$, obtenemos las cotas exteriores.
+      </p>
+
+      <p>
+        Si $y_n\to b$, para todo $\varepsilon>0$ se cumple,
+        a partir de cierto índice,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          x_n+b-\varepsilon
+          \leq x_n+y_n
+          \leq x_n+b+\varepsilon.
+        \]
+      </div>
+
+      <p>
+        Aplicamos la conservación del orden y las fórmulas
+        de traslación. Al hacer $\varepsilon\downarrow0$,
+        resultan las dos igualdades.
+      </p>
+
+      <p>
+        Finalmente, si $x_n-y_n\to0$, escribimos
+        $x_n=y_n+(x_n-y_n)$ y aplicamos estas igualdades
+        a la perturbación convergente a cero.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>La desigualdad para la suma puede ser estricta.</strong></p>
+
+    <p>
+      Si $x_n=(-1)^n$ y $y_n=-(-1)^n$, entonces
+      $x_n+y_n=0$ para todo $n$. Sin embargo,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \limsup(x_n+y_n)
+        =0
+        <2
+        =\limsup x_n+\limsup y_n,
+      \]
+    </div>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf x_n+\liminf y_n
+        =-2
+        <0
+        =\liminf(x_n+y_n).
+      \]
+    </div>
+
+    <p>
+      Los valores grandes de las dos sucesiones se presentan
+      en índices diferentes. Por ello, no siempre podemos
+      sustituir las desigualdades de la suma por igualdades.
+    </p>
+  </div>
+
+  <h1 class="page-subtitle">
+    Ampliación: subsucesiones, oscilación y promedios
+  </h1>
+
+  <div class="definicion-box">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Subsucesiones y límites de subsucesiones.</strong></p>
+
+    <p>
+      Una <strong>subsucesión</strong> de $(x_n)$ es una sucesión
+      $(x_{n_k})_{k\geq1}$ cuyos índices satisfacen
+      $n_1\lt n_2\lt\cdots$.
+    </p>
+
+    <p>
+      Un número $\ell$ es un <strong>límite de una subsucesión</strong>
+      si existe una elección de esos índices tal que
+      $x_{n_k}\to\ell$.
+    </p>
+
+    <p>
+      Como $n_k\geq k$, los índices de una subsucesión tienden
+      a infinito. Por ello, si $x_n\to\ell$, toda subsucesión
+      también converge a $\ell$: basta aplicar la definición
+      de convergencia cuando $n_k$ supera el índice requerido.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-subsucesiones">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Límites extremos de subsucesiones.</strong></p>
+
+    <p>
+      Si $(x_n)$ es real y acotada, todo límite $\ell$ de una
+      subsucesión satisface
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        L\leq\ell\leq U.
+      \]
+    </div>
+
+    <p>
+      Además, existen subsucesiones que convergen a $L$ y a $U$.
+      Por tanto, $L$ es el menor límite de subsucesiones y $U$
+      es el mayor.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-subsucesiones">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-subsucesiones">
+      <p>
+        Para todo $\varepsilon>0$, los términos suficientemente
+        avanzados quedan entre $L-\varepsilon$ y
+        $U+\varepsilon$. Lo mismo ocurre en cualquier subsucesión.
+      </p>
+
+      <p>
+        Si una subsucesión converge a $\ell$, al tomar límites
+        obtenemos
+        $L-\varepsilon\leq\ell\leq U+\varepsilon$.
+        Haciendo $\varepsilon\downarrow0$, resulta
+        $L\leq\ell\leq U$.
+      </p>
+
+      <p>
+        Para construir una subsucesión que tienda a $L$,
+        elegimos los índices sucesivamente. En el paso $k$,
+        todos los términos suficientemente avanzados son
+        mayores que $L-1/k$, y hay infinitos términos menores
+        que $L+1/k$.
+      </p>
+
+      <p>
+        Podemos elegir $n_k>n_{k-1}$ que cumpla ambas condiciones.
+        Así,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          |x_{n_k}-L|<\frac1k,
+        \]
+      </div>
+
+      <p>
+        y $x_{n_k}\to L$. Para construir una subsucesión
+        convergente a $U$ se procede de forma análoga.
+      </p>
+
+      <p>
+        En particular, toda sucesión real acotada tiene alguna
+        subsucesión convergente. Esta es la afirmación del
+        teorema de Bolzano–Weierstrass para sucesiones reales.
+      </p>
+    </div>
+  </div>
+
+  <div class="observacion-box">
+    <h2 class="title-observacion">Observación</h2>
+    <p><strong>No todos los valores intermedios deben alcanzarse.</strong></p>
+
+    <p>
+      Para $x_n=(-1)^n$, los únicos límites de subsucesiones
+      son $-1$ y $1$. Ninguna subsucesión converge a $0$,
+      aunque $-1\leq0\leq1$.
+    </p>
+
+    <p>
+      En efecto, un intervalo suficientemente pequeño alrededor
+      de cualquier número diferente de $-1$ y $1$ no contiene
+      ninguno de los términos de la sucesión.
+    </p>
+  </div>
+
+  <div class="teorema-box" id="sr-oscilacion">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Oscilación de las colas y criterio de Cauchy.</strong></p>
+
+    <p>
+      Para una sucesión acotada, definimos la amplitud de su
+      cola como $\delta_m=\beta_m-\alpha_m$. Entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \delta_m=\sup_{j,k\geq m}|x_j-x_k|,
+        \qquad
+        \delta_m\downarrow U-L.
+      \]
+    </div>
+
+    <p>
+      En particular, $(x_n)$ converge si y solo si
+      $\delta_m\to0$. Esto equivale al
+      <strong>criterio de Cauchy</strong>:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \forall\varepsilon>0\;
+        \exists M\;
+        \forall j,k\geq M:
+        \quad |x_j-x_k|<\varepsilon.
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-oscilacion">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-oscilacion">
+      <p>
+        Toda diferencia de dos términos de la cola tiene valor
+        absoluto menor o igual que $\beta_m-\alpha_m$.
+      </p>
+
+      <p>
+        Recíprocamente, podemos elegir un término a distancia
+        menor que $\varepsilon$ del ínfimo y otro a distancia
+        menor que $\varepsilon$ del supremo. La diferencia
+        entre el segundo y el primero es mayor que
+        $\beta_m-\alpha_m-2\varepsilon$.
+      </p>
+
+      <p>
+        Al hacer $\varepsilon\downarrow0$ obtenemos la igualdad
+        con el supremo de las distancias.
+      </p>
+
+      <p>
+        Como $\alpha_m$ crece y $\beta_m$ decrece, $\delta_m$
+        decrece. Además,
+        $\delta_m\to U-L$. Por el criterio de convergencia,
+        este límite es cero exactamente cuando $(x_n)$ converge.
+      </p>
+
+      <p>
+        Si $\delta_m\to0$, todas las distancias de una cola
+        suficientemente avanzada son pequeñas. En sentido
+        inverso, si todas esas distancias son menores que
+        $\varepsilon/2$, su supremo es a lo sumo
+        $\varepsilon/2$. Esto demuestra la equivalencia con
+        el criterio de Cauchy.
+      </p>
+    </div>
+  </div>
+
+  <div class="teorema-box" id="sr-cesaro">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Promedios de Cesàro.</strong></p>
+
+    <p>
+      Sea $(x_n)$ acotada y definamos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        c_n=\frac1n\sum_{k=1}^{n}x_k.
+      \]
+    </div>
+
+    <p>
+      Entonces
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf x_n
+        \leq\liminf c_n
+        \leq\limsup c_n
+        \leq\limsup x_n.
+      \]
+    </div>
+
+    <p>
+      Por tanto, si $x_n\to\ell$, también $c_n\to\ell$.
+      El recíproco puede fallar.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-cesaro">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-cesaro">
+      <p>
+        Dado $\varepsilon>0$, elegimos $N$ para que
+        $L-\varepsilon\lt x_k\lt U+\varepsilon$
+        para todo $k\geq N$.
+      </p>
+
+      <p>
+        Sea $S=\sum_{k=1}^{N-1}x_k$, interpretando la suma
+        vacía como cero. Para $n\geq N$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \frac Sn+\frac{n-N+1}{n}(L-\varepsilon)
+          \leq c_n
+          \leq
+          \frac Sn+\frac{n-N+1}{n}(U+\varepsilon).
+        \]
+      </div>
+
+      <p>
+        Los extremos convergen a $L-\varepsilon$ y
+        $U+\varepsilon$. La comparación con sucesiones
+        convergentes produce
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          L-\varepsilon
+          \leq\liminf c_n
+          \leq\limsup c_n
+          \leq U+\varepsilon.
+        \]
+      </div>
+
+      <p>
+        Hacemos $\varepsilon\downarrow0$.
+        Para comprobar que el recíproco falla, tomamos
+        $x_n=(-1)^n$. Sus promedios son cero para índices
+        pares y $-1/n$ para índices impares, de modo que
+        convergen a cero, aunque $(x_n)$ no converge.
+      </p>
+    </div>
+  </div>
+
+  <h1 class="page-subtitle">
+    Extensión a sucesiones no acotadas
+  </h1>
+
+  <div class="definicion-box">
+    <h1 class="number-title-practica">Definición</h1>
+    <p><strong>Límites en los reales extendidos.</strong></p>
+
+    <p>
+      Para una sucesión real que no necesariamente sea acotada,
+      trabajamos en
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \overline{\mathbb{R}}
+        =\mathbb{R}\cup\{-\infty,+\infty\}.
+      \]
+    </div>
+
+    <p>
+      El supremo de un conjunto no acotado superiormente es
+      $+\infty$, y el ínfimo de uno no acotado inferiormente
+      es $-\infty$. Las definiciones siguen siendo
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \liminf x_n
+          &amp;=\sup_{m\geq1}\inf_{n\geq m}x_n,\\
+          \limsup x_n
+          &amp;=\inf_{m\geq1}\sup_{n\geq m}x_n.
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Ahora los valores pueden ser infinitos. Las cotas de
+      las colas siguen siendo monótonas y convergen en
+      $\overline{\mathbb{R}}$ a los valores indicados.
+    </p>
+
+    <p>
+      Por ejemplo, si una sucesión creciente tiene supremo
+      $+\infty$, para todo $M\in\mathbb{R}$ algún término
+      supera $M$ y todos los posteriores también lo superan.
+      Esto justifica su convergencia a $+\infty$.
+      Los otros casos se razonan de manera análoga.
+    </p>
+
+    <p>
+      Con esta convención,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          x_n\to+\infty
+          &amp;\iff
+          \liminf x_n=\limsup x_n=+\infty,\\
+          x_n\to-\infty
+          &amp;\iff
+          \liminf x_n=\limsup x_n=-\infty.
+        \end{aligned}
+      \]
+    </div>
+
+    <p>
+      Si ambos límites coinciden en un número real, hay
+      convergencia ordinaria a ese número.
+    </p>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>Límites infinitos y oscilaciones no acotadas.</strong></p>
+
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Sucesión</th>
+            <th scope="col">$\liminf x_n$</th>
+            <th scope="col">$\limsup x_n$</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>$x_n=n$</td>
+            <td>$+\infty$</td>
+            <td>$+\infty$</td>
+          </tr>
+
+          <tr>
+            <td>$x_n=-n$</td>
+            <td>$-\infty$</td>
+            <td>$-\infty$</td>
+          </tr>
+
+          <tr>
+            <td>$x_n=(-1)^n n$</td>
+            <td>$-\infty$</td>
+            <td>$+\infty$</td>
+          </tr>
+
+          <tr>
+            <td>$x_{2k-1}=0$ y $x_{2k}=k$</td>
+            <td>$0$</td>
+            <td>$+\infty$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      En la tercera fila, toda cola contiene valores
+      arbitrariamente negativos y arbitrariamente positivos.
+      En la última, toda cola contiene ceros y valores
+      positivos arbitrariamente grandes.
+    </p>
+  </div>
+
+  <div class="observacion-box">
+    <h2 class="title-observacion">Observación</h2>
+    <p><strong>Operaciones cuando aparecen infinitos.</strong></p>
+
+    <p>
+      Las fórmulas algebraicas anteriores se presentaron para
+      sucesiones acotadas, por lo que todos sus valores límite
+      eran reales.
+    </p>
+
+    <p>
+      Para sucesiones no acotadas debemos comprobar que las
+      operaciones tengan sentido. En particular,
+      $+\infty+(-\infty)$ no está definido.
+    </p>
+
+    <p>
+      Por ejemplo, si $x_n=n$ y $y_n=-n$, entonces
+      $x_n+y_n=0$. No se puede calcular el límite de esta
+      suma escribiendo $+\infty-\infty$.
+    </p>
+  </div>
+
+  <h1 class="page-subtitle">
+    Aplicaciones a sucesiones de probabilidades
+  </h1>
+
+  <div class="nota-box">
+    <h2>Aplicación</h2>
+    <p><strong>La acotación necesaria está garantizada.</strong></p>
+
+    <p>
+      Si $(A_n)$ es una sucesión de eventos, la sucesión
+      numérica $p_n=\mathbb{P}(A_n)$ satisface
+      $0\leq p_n\leq1$. Por ello, sus límites inferior y
+      superior existen como números reales y
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        0
+        \leq\liminf_{n\to\infty}\mathbb{P}(A_n)
+        \leq\limsup_{n\to\infty}\mathbb{P}(A_n)
+        \leq1.
+      \]
+    </div>
+
+    <p>
+      Esto no afirma que las probabilidades converjan.
+      Para concluirlo debemos comprobar que ambos límites
+      coinciden. Tampoco se exige que los eventos sean
+      crecientes o decrecientes para definir estas cantidades.
+    </p>
+  </div>
+
+  <div class="notacion-box">
+    <h2 class="title-notacion">Notación</h2>
+    <p><strong>Límites de conjuntos y límites de números.</strong></p>
+
+    <ul>
+      <li>
+        $\liminf_n A_n$ y $\limsup_n A_n$ son
+        <strong>subconjuntos de $\Omega$</strong>.
+        Se construyen mediante uniones e intersecciones de eventos.
+      </li>
+
+      <li>
+        $\liminf_n\mathbb{P}(A_n)$ y
+        $\limsup_n\mathbb{P}(A_n)$ son
+        <strong>números de $[0,1]$</strong>.
+        Se construyen mediante ínfimos y supremos de las colas
+        de probabilidades.
+      </li>
+    </ul>
+
+    <p>
+      Por ello, la probabilidad de un conjunto límite y el
+      correspondiente límite numérico de probabilidades
+      son expresiones distintas.
+    </p>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Teorema</h1>
+    <p><strong>Cotas para las probabilidades de los conjuntos límite.</strong></p>
+
+    <p>
+      Para cualquier sucesión $(A_n)$ de eventos,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \mathbb{P}\!\left(\liminf_n A_n\right)
+          &amp;\leq\liminf_n\mathbb{P}(A_n)\\
+          &amp;\leq\limsup_n\mathbb{P}(A_n)\\
+          &amp;\leq
+          \mathbb{P}\!\left(\limsup_n A_n\right).
+        \end{aligned}
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-cotas-probabilidad">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-cotas-probabilidad">
+      <p>
+        Definimos
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          V_m=\bigcap_{n\geq m}A_n,
+          \qquad
+          U_m=\bigcup_{n\geq m}A_n.
+        \]
+      </div>
+
+      <p>
+        La continuidad desde abajo y desde arriba da
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \begin{aligned}
+            \mathbb{P}(V_m)
+            &amp;\longrightarrow
+            \mathbb{P}\!\left(\liminf_n A_n\right),\\
+            \mathbb{P}(U_m)
+            &amp;\longrightarrow
+            \mathbb{P}\!\left(\limsup_n A_n\right).
+          \end{aligned}
+        \]
+      </div>
+
+      <p>
+        Como $V_m\subseteq A_m\subseteq U_m$, por monotonía,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}(V_m)
+          \leq\mathbb{P}(A_m)
+          \leq\mathbb{P}(U_m).
+        \]
+      </div>
+
+      <p>
+        Aplicamos las cotas dadas por sucesiones convergentes:
+        la cota inferior produce
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}\!\left(\liminf_n A_n\right)
+          \leq\liminf_m\mathbb{P}(A_m),
+        \]
+      </div>
+
+      <p>
+        y la superior produce
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \limsup_m\mathbb{P}(A_m)
+          \leq\mathbb{P}\!\left(\limsup_n A_n\right).
+        \]
+      </div>
+
+      <p>
+        La comparación entre el límite inferior y el superior
+        es la propiedad general de sucesiones reales.
+      </p>
+    </div>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Corolario</h1>
+    <p><strong>Continuidad para eventos convergentes.</strong></p>
+
+    <p>
+      Si $A_n\to A$ como conjuntos, entonces
+      $\mathbb{P}(A_n)\to\mathbb{P}(A)$.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-continuidad-probabilidad">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-continuidad-probabilidad">
+      <p>
+        La hipótesis significa
+        $\liminf_n A_n=\limsup_n A_n=A$.
+        Las cotas anteriores quedan
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}(A)
+          \leq\liminf_n\mathbb{P}(A_n)
+          \leq\limsup_n\mathbb{P}(A_n)
+          \leq\mathbb{P}(A).
+        \]
+      </div>
+
+      <p>
+        Por tanto, el límite inferior y el superior de la
+        sucesión numérica coinciden con $\mathbb{P}(A)$.
+        El criterio de convergencia demuestra que
+        $\mathbb{P}(A_n)\to\mathbb{P}(A)$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejemplo-box">
+    <h1 class="number-title-practica">Ejemplo</h1>
+    <p><strong>Probabilidades convergentes sin eventos convergentes.</strong></p>
+
+    <p>
+      En la probabilidad uniforme sobre $\Omega=[0,1]$,
+      consideremos
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        A_{2k-1}=[0,1/2],
+        \qquad
+        A_{2k}=(1/2,1].
+      \]
+    </div>
+
+    <p>
+      Todos los eventos tienen probabilidad $1/2$, de modo que
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf_n\mathbb{P}(A_n)
+        =\limsup_n\mathbb{P}(A_n)
+        =\frac12.
+      \]
+    </div>
+
+    <p>
+      Sin embargo, ningún punto pertenece a todos los eventos
+      a partir de cierto índice y todo punto pertenece a
+      infinitos de ellos. Así,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \liminf_n A_n=\emptyset,
+        \qquad
+        \limsup_n A_n=[0,1].
+      \]
+    </div>
+
+    <p>
+      Los eventos no convergen como conjuntos. En este ejemplo,
+      las dos desigualdades extremas son estrictas:
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        0<\frac12=\frac12<1.
+      \]
+    </div>
+  </div>
+
+  <div class="teorema-box">
+    <h1 class="number-title-practica">Proposición</h1>
+    <p><strong>Límites de las probabilidades de complementos.</strong></p>
+
+    <p>
+      Para cualquier sucesión de eventos,
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \begin{aligned}
+          \liminf_n\mathbb{P}(A_n^c)
+          &amp;=1-\limsup_n\mathbb{P}(A_n),\\
+          \limsup_n\mathbb{P}(A_n^c)
+          &amp;=1-\liminf_n\mathbb{P}(A_n).
+        \end{aligned}
+      \]
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-demostracion-complementos">
+      Demostración
+    </button>
+
+    <div class="resp-box" id="sr-demostracion-complementos">
+      <p>
+        Aplicamos las fórmulas de traslación y cambio de signo
+        a la sucesión acotada $p_n=\mathbb{P}(A_n)$,
+        utilizando
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}(A_n^c)=1-\mathbb{P}(A_n).
+        \]
+      </div>
+
+      <p>
+        El signo negativo intercambia el límite inferior
+        y el superior.
+      </p>
+    </div>
+  </div>
+
+  <h1 class="page-subtitle">
+    Ejercicios de comprensión y profundización
+  </h1>
+
+  <div class="nota-box">
+    <h2>Indicaciones</h2>
+
+    <p>
+      Justifica cada respuesta utilizando las definiciones
+      mediante colas, el teorema de convergencia monótona y
+      los resultados demostrados.
+    </p>
+
+    <p>
+      Distingue las afirmaciones sobre todos los índices
+      suficientemente grandes de las que se refieren a
+      infinitos índices. Los dos últimos ejercicios son
+      de profundización.
+    </p>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-01">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Calcular las cotas de las colas.</strong></p>
+
+    <p>
+      Para cada sucesión, encuentra
+      $\alpha_m=\inf_{n\geq m}x_n$ y
+      $\beta_m=\sup_{n\geq m}x_n$. Calcula sus límites
+      inferior y superior e indica si cada cota se alcanza
+      en la cola.
+    </p>
+
+    <ol>
+      <li>$x_n=1/n$.</li>
+      <li>$x_n=1-1/n$.</li>
+      <li>$x_n=(-1)^n$.</li>
+      <li>$x_n=(-1)^n(1+1/n)$.</li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-01-pista">
+      Pista
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-01-pista">
+      <p>
+        En el último caso identifica el primer índice impar
+        y el primer índice par de la cola. Los términos
+        negativos aumentan hacia $-1$ y los positivos
+        disminuyen hacia $1$.
+      </p>
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-01-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-01-solucion">
+      <p>
+        En los tres primeros casos, $(\alpha_m,\beta_m)$ es,
+        respectivamente,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          (0,1/m),
+          \qquad
+          (1-1/m,1),
+          \qquad
+          (-1,1).
+        \]
+      </div>
+
+      <p>
+        Sus pares de límites inferior y superior son
+        $(0,0)$, $(1,1)$ y $(-1,1)$.
+        En el primero no se alcanza el ínfimo; en el segundo
+        no se alcanza el supremo; en el tercero se alcanzan ambos.
+      </p>
+
+      <p>
+        En el último caso, sean $o_m$ el primer impar mayor
+        o igual que $m$ y $e_m$ el primer par mayor o igual
+        que $m$. Entonces
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \alpha_m=-1-\frac1{o_m},
+          \qquad
+          \beta_m=1+\frac1{e_m}.
+        \]
+      </div>
+
+      <p>
+        Ambas cotas se alcanzan y los límites son $-1$ y $1$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-02">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Una cota asintótica y una cota para los términos.</strong></p>
+
+    <p>
+      Sea $(x_n)$ una sucesión real acotada y sea
+      $a\in\mathbb{R}$. Determina cuáles afirmaciones son
+      verdaderas. Demuestra las verdaderas y presenta un
+      contraejemplo para las falsas.
+    </p>
+
+    <ol>
+      <li>
+        Si $\limsup x_n=a$, entonces $x_n\leq a$ desde cierto índice.
+      </li>
+      <li>
+        Si $\limsup x_n\lt a$, entonces $x_n\lt a$ desde cierto índice.
+      </li>
+      <li>
+        Si $x_n\lt a$ para infinitos índices, entonces
+        $\liminf x_n\leq a$.
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-02-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-02-solucion">
+      <p>
+        La primera es falsa: $x_n=a+1/n$ tiene límite superior
+        $a$ y todos sus términos superan $a$.
+      </p>
+
+      <p>
+        La segunda es verdadera. Si $U=\limsup x_n\lt a$,
+        elegimos $\varepsilon=(a-U)/2$ y usamos
+        $x_n\lt U+\varepsilon\lt a$ desde cierto índice.
+      </p>
+
+      <p>
+        La tercera también es verdadera. Toda cola contiene
+        un término menor que $a$, por lo que
+        $\alpha_m\lt a$ para todo $m$ y
+        $L=\sup_m\alpha_m\leq a$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-03">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Una perturbación pequeña y un complemento.</strong></p>
+
+    <p>
+      Define
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        p_n=\frac25+\frac15(-1)^n+\frac1{10n},
+        \qquad
+        r_n=p_n+\frac1{20n}.
+      \]
+    </div>
+
+    <ol>
+      <li>Calcula $\liminf p_n$ y $\limsup p_n$.</li>
+      <li>
+        Calcula los dos límites de $(r_n)$ sin volver a
+        analizar todas sus colas.
+      </li>
+      <li>
+        Calcula $\liminf(1-r_n)$ y $\limsup(1-r_n)$.
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-03-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-03-solucion">
+      <p>
+        Los términos impares de $(p_n)$ convergen a $1/5$
+        y los pares a $3/5$. Todos los términos suficientemente
+        avanzados quedan entre $1/5-\varepsilon$ y
+        $3/5+\varepsilon$. Así,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \liminf p_n=\frac15,
+          \qquad
+          \limsup p_n=\frac35.
+        \]
+      </div>
+
+      <p>
+        Como $r_n-p_n\to0$, se conservan ambos valores.
+        Para $1-r_n$, el límite inferior es $2/5$
+        y el superior es $4/5$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-04">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Acotar probabilidades y reconocer los extremos.</strong></p>
+
+    <p>
+      Una sucesión $(p_n)$ de probabilidades satisface
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        \frac15-\frac1n
+        \leq p_n
+        \leq\frac7{10}+\frac1n.
+      \]
+    </div>
+
+    <ol>
+      <li>Obtén cotas para $\liminf p_n$ y $\limsup p_n$.</li>
+      <li>
+        Si también se sabe que $p_{2k-1}\to1/5$ y
+        $p_{2k}\to7/10$, determina ambos límites.
+      </li>
+      <li>Indica si la sucesión de probabilidades converge.</li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-04-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-04-solucion">
+      <p>
+        Las cotas convergentes dan
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \frac15
+          \leq\liminf p_n
+          \leq\limsup p_n
+          \leq\frac7{10}.
+        \]
+      </div>
+
+      <p>
+        Bajo la información adicional, los límites de las
+        subsucesiones obligan a que
+        $\liminf p_n=1/5$ y $\limsup p_n=7/10$.
+        Como son diferentes, $(p_n)$ no converge.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-05">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Construir tres límites de subsucesiones.</strong></p>
+
+    <p>
+      Construye una sucesión acotada cuyos únicos límites
+      de subsucesiones sean $-2$, $0$ y $3$. Calcula su
+      límite inferior y superior. Explica por qué no debe
+      existir una subsucesión que converja a $1$.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-05-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-05-solucion">
+      <p>
+        Podemos repetir periódicamente los valores $-2,0,3$:
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          x_{3k-2}=-2,
+          \qquad
+          x_{3k-1}=0,
+          \qquad
+          x_{3k}=3.
+        \]
+      </div>
+
+      <p>
+        Cada uno es límite de una subsucesión constante.
+        Cualquier número diferente de estos tres tiene
+        un entorno pequeño que no contiene ninguno de ellos,
+        y no puede ser límite de una subsucesión.
+      </p>
+
+      <p>
+        Por tanto, $\liminf x_n=-2$ y $\limsup x_n=3$,
+        y no hay una subsucesión convergente a $1$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-06">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Cancelación y promedios.</strong></p>
+
+    <p>
+      Sean $x_n=(-1)^n$, $y_n=-x_n$ y
+      $c_n=(x_1+\cdots+x_n)/n$.
+    </p>
+
+    <ol>
+      <li>
+        Calcula los límites inferior y superior de
+        $(x_n)$, $(y_n)$ y $(x_n+y_n)$.
+      </li>
+      <li>
+        Calcula $c_n$ para índices pares e impares y
+        determina su límite.
+      </li>
+      <li>
+        Explica por qué la convergencia de los promedios
+        no permite concluir que $(x_n)$ converge.
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-06-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-06-solucion">
+      <p>
+        Para $(x_n)$ y $(y_n)$, los dos límites son $-1$ y $1$.
+        La suma es constantemente cero, de modo que ambos
+        límites de la suma son cero.
+      </p>
+
+      <p>
+        Si $n$ es par, $c_n=0$; si es impar, $c_n=-1/n$.
+        Por tanto, $c_n\to0$, aunque $(x_n)$ sigue alternando
+        entre $-1$ y $1$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-07">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Una oscilación que solo persiste en un punto.</strong></p>
+
+    <p>
+      En el modelo uniforme sobre $[0,1]$, considera
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        p_n=\frac12+\frac{(-1)^n}{n+2},
+        \qquad
+        A_n=[0,p_n].
+      \]
+    </div>
+
+    <ol>
+      <li>
+        Calcula $\liminf A_n$ y $\limsup A_n$.
+        Analiza por separado el punto $1/2$.
+      </li>
+      <li>
+        Calcula $\liminf\mathbb{P}(A_n)$ y
+        $\limsup\mathbb{P}(A_n)$.
+      </li>
+      <li>
+        ¿Convergen los eventos como conjuntos?
+        ¿Convergen sus probabilidades?
+      </li>
+      <li>
+        Comprueba que las cuatro cantidades de las cotas
+        para los conjuntos límite son iguales, aunque
+        los dos conjuntos límite sean distintos.
+      </li>
+    </ol>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-07-pista">
+      Pista
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-07-pista">
+      <p>
+        Todo punto menor que $1/2$ termina perteneciendo
+        a todos los intervalos, y todo punto mayor que
+        $1/2$ termina quedando fuera.
+        El punto $1/2$ pertenece exactamente a los eventos
+        de índice par.
+      </p>
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-07-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-07-solucion">
+      <p>
+        Se obtiene
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \liminf A_n=[0,1/2),
+          \qquad
+          \limsup A_n=[0,1/2].
+        \]
+      </div>
+
+      <p>
+        Sus probabilidades son ambas $1/2$.
+        Además, $\mathbb{P}(A_n)=p_n\to1/2$, por lo que
+        los dos límites numéricos también son $1/2$.
+      </p>
+
+      <p>
+        Los eventos no convergen como conjuntos, porque
+        sus conjuntos límite son diferentes; sus
+        probabilidades sí convergen. La diferencia entre
+        los conjuntos límite es el evento nulo $\{1/2\}$.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-08">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Profundización: sucesiones no acotadas.</strong></p>
+
+    <p>
+      Calcula, en $\overline{\mathbb{R}}$, los límites
+      inferior y superior de
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        u_n=n(1+(-1)^n),
+        \qquad
+        v_n=-n(1+(-1)^n),
+        \qquad
+        w_n=(-1)^n n.
+      \]
+    </div>
+
+    <p>
+      Justifica qué ocurre en todas las colas; no basta
+      señalar que las sucesiones son no acotadas.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-08-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-08-solucion">
+      <p>
+        Para $(u_n)$, los términos impares son cero y los
+        pares crecen a $+\infty$, de modo que sus límites
+        inferior y superior son $0$ y $+\infty$.
+      </p>
+
+      <p>
+        Para $(v_n)$ son $-\infty$ y $0$.
+        Para $(w_n)$ son $-\infty$ y $+\infty$, pues toda
+        cola contiene términos negativos sin cota inferior
+        y positivos sin cota superior.
+      </p>
+    </div>
+  </div>
+
+  <div class="ejercicio-box" id="sr-ejercicio-09">
+    <h1 class="number-title-practica">Ejercicio</h1>
+    <p><strong>Profundización: frecuencias relativas que no convergen.</strong></p>
+
+    <p>
+      Define $N_0=0$ y $N_k=2^{2^k}$ para $k\geq1$.
+      Construye una sucesión de ceros y unos $(z_n)$ por
+      bloques: si $N_{k-1}\lt n\leq N_k$, toma $z_n=1$
+      cuando $k$ es impar y $z_n=0$ cuando $k$ es par.
+    </p>
+
+    <p>
+      Sea
+    </p>
+
+    <div style="overflow-x: auto;">
+      \[
+        f_n=\frac1n\sum_{j=1}^{n}z_j.
+      \]
+    </div>
+
+    <p>
+      Demuestra que $\liminf f_n=0$ y $\limsup f_n=1$.
+      Explica por qué el hecho de que cada $f_n$ sea una
+      frecuencia relativa no garantiza, por sí solo,
+      que exista un límite.
+    </p>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-09-pista">
+      Pista
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-09-pista">
+      <p>
+        Analiza las frecuencias al terminar cada bloque.
+        Compara la longitud total de los bloques anteriores
+        con $N_k$.
+      </p>
+    </div>
+
+    <button class="respButton" type="button"
+            aria-controls="sr-ejercicio-09-solucion">
+      Solución
+    </button>
+
+    <div class="resp-box" id="sr-ejercicio-09-solucion">
+      <p>
+        Si $k$ es impar, el último bloque contiene unos,
+        de modo que
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          1-\frac{N_{k-1}}{N_k}
+          \leq f_{N_k}\leq1.
+        \]
+      </div>
+
+      <p>
+        Si $k$ es par, el último bloque contiene ceros y
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          0\leq f_{N_k}\leq\frac{N_{k-1}}{N_k}.
+        \]
+      </div>
+
+      <p>
+        Para $k\geq2$,
+      </p>
+
+      <div style="overflow-x: auto;">
+        \[
+          \frac{N_{k-1}}{N_k}
+          =2^{-2^{k-1}}
+          \longrightarrow0.
+        \]
+      </div>
+
+      <p>
+        Los valores al finalizar los bloques impares
+        convergen a $1$ y los de los bloques pares,
+        a $0$. Como todas las frecuencias pertenecen a
+        $[0,1]$, sus límites inferior y superior son
+        $0$ y $1$, respectivamente.
+      </p>
+
+      <p>
+        Este ejemplo es determinista. Relacionar límites
+        de frecuencias con una medida de probabilidad
+        requiere hipótesis adicionales.
+      </p>
+    </div>
+  </div>
+
+</section>
 
 <div class="teorema-box" id="continuidad-probabilidad">
 <h1 class="number-title-practica">Teorema</h1>
