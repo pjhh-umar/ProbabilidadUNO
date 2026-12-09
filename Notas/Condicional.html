@@ -1,0 +1,421 @@
+<article id="probabilidad-condicional-independencia">
+
+<h1 class="page-title">Probabilidad condicional e independencia</h1>
+
+<h1 class="page-subtitle">Probabilidad condicional, regla del producto y teorema de Bayes</h1>
+
+<div class="definicion-box" id="probabilidad-condicional">
+  <h1 class="number-title-practica">Definición (<b>Probabilidad condicional.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $B\in\mathcal{F}$ un evento tal que $\mathbb{P}(B)&gt;0$. Para cada evento $A\in\mathcal{F}$, la <b>probabilidad condicional de $A$ dado $B$</b>, denotada por $\mathbb{P}(A\mid B)$, se define mediante</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A\mid B)=\frac{\mathbb{P}(A\cap B)}{\mathbb{P}(B)}.
+  \]
+  </div>
+  <p>Dado que $\mathcal{F}$ es una $\sigma$-álgebra, se tiene $A\cap B\in\mathcal{F}$, por lo que $\mathbb{P}(A\cap B)$ está bien definida; asimismo, la hipótesis $\mathbb{P}(B)&gt;0$ garantiza que el cociente sea un número real bien definido en $[0,1]$. Si $\mathbb{P}(B)=0$, la probabilidad condicional $\mathbb{P}(A\mid B)$ no está definida en este marco elemental.</p>
+</div>
+
+<div class="teorema-box" id="medida-condicional">
+  <h1 class="number-title-practica">Proposición (<b>La probabilidad condicional es una medida de probabilidad.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $B\in\mathcal{F}$ un evento tal que $\mathbb{P}(B)&gt;0$. La aplicación $\mathbb{P}_B:\mathcal{F}\to\mathbb{R}$ definida por</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}_B(A)=\mathbb{P}(A\mid B),\qquad A\in\mathcal{F},
+  \]
+  </div>
+  <p>es una medida de probabilidad sobre $(\Omega,\mathcal{F})$. Además, satisface $\mathbb{P}_B(B)=1$ y $\mathbb{P}_B(A)=\mathbb{P}_B(A\cap B)$ para todo $A\in\mathcal{F}$.</p>
+  <button aria-controls="resp-cond-01" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-01" class="resp-box">
+    <p>Verificamos los tres axiomas de Kolmogorov para $\mathbb{P}_B$:</p>
+    <ol>
+      <li><b>No negatividad:</b> Para todo $A\in\mathcal{F}$, se tiene $\mathbb{P}(A\cap B)\geq0$ y $\mathbb{P}(B)&gt;0$, de donde $\mathbb{P}_B(A)\geq0$.</li>
+      <li><b>Normalización:</b> Como $\Omega\cap B=B$, resulta
+        <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}_B(\Omega)=\frac{\mathbb{P}(\Omega\cap B)}{\mathbb{P}(B)}=\frac{\mathbb{P}(B)}{\mathbb{P}(B)}=1.
+        \]
+        </div>
+      </li>
+      <li><b>Aditividad numerable:</b> Sea $(A_n)_{n\geq1}$ una sucesión de eventos en $\mathcal{F}$ disjuntos dos a dos. Entonces $(A_n\cap B)_{n\geq1}$ también es una sucesión en $\mathcal{F}$ de eventos disjuntos dos a dos, y por distributividad se cumple $\left(\bigcup_{n=1}^{\infty}A_n\right)\cap B=\bigcup_{n=1}^{\infty}(A_n\cap B)$. Aplicando la $\sigma$-aditividad de $\mathbb{P}$,
+        <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}_B\!\left(\bigcup_{n=1}^{\infty}A_n\right)
+          =\frac{1}{\mathbb{P}(B)}\,\mathbb{P}\!\left(\bigcup_{n=1}^{\infty}(A_n\cap B)\right)
+          =\sum_{n=1}^{\infty}\frac{\mathbb{P}(A_n\cap B)}{\mathbb{P}(B)}
+          =\sum_{n=1}^{\infty}\mathbb{P}_B(A_n).
+        \]
+        </div>
+      </li>
+    </ol>
+    <p>Finalmente, $\mathbb{P}_B(B)=\mathbb{P}(B\cap B)/\mathbb{P}(B)=1$ y $\mathbb{P}_B(A\cap B)=\mathbb{P}((A\cap B)\cap B)/\mathbb{P}(B)=\mathbb{P}_B(A)$. $\square$</p>
+  </div>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Herencia de propiedades al condicionar respecto de un evento fijo.</b></p>
+  <p>Dado que $(\Omega,\mathcal{F},\mathbb{P}_B)$ es un espacio de probabilidad, todas las identidades y desigualdades deducidas de los axiomas de Kolmogorov siguen siendo válidas al condicionar respecto de un mismo evento $B\in\mathcal{F}$ con $\mathbb{P}(B)&gt;0$. Por ejemplo, para cualesquiera $A,C\in\mathcal{F}$:</p>
+  <ul>
+    <li>$\mathbb{P}(A^c\mid B)=1-\mathbb{P}(A\mid B)$,</li>
+    <li>$\mathbb{P}(A\cup C\mid B)=\mathbb{P}(A\mid B)+\mathbb{P}(C\mid B)-\mathbb{P}(A\cap C\mid B)$,</li>
+    <li>si $A\subseteq C$, entonces $\mathbb{P}(A\mid B)\leq\mathbb{P}(C\mid B)$.</li>
+  </ul>
+</div>
+
+<div class="teorema-box" id="regla-producto">
+  <h1 class="number-title-practica">Teorema (<b>Regla del producto o de la multiplicación.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad, $n\in\mathbb{N}$ con $n\geq2$, y sean $A_1,\ldots,A_n\in\mathcal{F}$ eventos tales que</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A_1\cap A_2\cap\cdots\cap A_{n-1})&gt;0.
+  \]
+  </div>
+  <p>Entonces todas las probabilidades condicionales que intervienen en la siguiente expresión están bien definidas y se cumple</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A_1\cap A_2\cap\cdots\cap A_n)
+    =\mathbb{P}(A_1)\,\mathbb{P}(A_2\mid A_1)\,\mathbb{P}(A_3\mid A_1\cap A_2)\cdots\mathbb{P}(A_n\mid A_1\cap\cdots\cap A_{n-1}).
+  \]
+  </div>
+  <p>En particular, para $n=2$, si $A,B\in\mathcal{F}$ satisfacen $\mathbb{P}(A)&gt;0$, entonces $\mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B\mid A)$.</p>
+  <button aria-controls="resp-cond-02" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-02" class="resp-box">
+    <p>Para cada $k\in\{1,\ldots,n-1\}$, se tiene la inclusión $A_1\cap\cdots\cap A_{n-1}\subseteq A_1\cap\cdots\cap A_k$. Por monotonía de la medida de probabilidad,</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(A_1\cap\cdots\cap A_k)\geq\mathbb{P}(A_1\cap\cdots\cap A_{n-1})&gt;0,
+    \]
+    </div>
+    <p>de modo que cada probabilidad condicional $\mathbb{P}(A_{k+1}\mid A_1\cap\cdots\cap A_k)$ está bien definida. Procedemos por inducción sobre $n\geq2$.</p>
+    <p>Para $n=2$, la igualdad $\mathbb{P}(A_1\cap A_2)=\mathbb{P}(A_1)\,\mathbb{P}(A_2\mid A_1)$ se sigue directamente de la definición de probabilidad condicional. Supongamos que el resultado vale para $n-1$ eventos ($n\geq3$). Aplicando el caso $n=2$ a los eventos $E=A_1\cap\cdots\cap A_{n-1}$ (con $\mathbb{P}(E)&gt;0$) y $A_n$, obtenemos</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(A_1\cap\cdots\cap A_n)
+      =\mathbb{P}(E\cap A_n)
+      =\mathbb{P}(E)\,\mathbb{P}(A_n\mid E).
+    \]
+    </div>
+    <p>Como $\mathbb{P}(A_1\cap\cdots\cap A_{n-2})\geq\mathbb{P}(E)&gt;0$, podemos aplicar la hipótesis de inducción a $\mathbb{P}(E)$, lo que completa el paso inductivo. $\square$</p>
+  </div>
+</div>
+
+<div class="teorema-box" id="probabilidad-total">
+  <h1 class="number-title-practica">Teorema (<b>Teorema de probabilidad total.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $(B_i)_{i\in I}$ una partición finita o numerable de $\Omega$ tal que $B_i\in\mathcal{F}$ y $\mathbb{P}(B_i)&gt;0$ para todo $i\in I$ (donde $I=\{1,\ldots,m\}$ o $I=\mathbb{N}$). Entonces, para todo evento $A\in\mathcal{F}$, se cumple</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A)=\sum_{i\in I}\mathbb{P}(A\mid B_i)\,\mathbb{P}(B_i).
+  \]
+  </div>
+  <button aria-controls="resp-cond-03" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-03" class="resp-box">
+    <p>Por la proposición de descomposición según una partición medible, se tiene</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(A)=\sum_{i\in I}\mathbb{P}(A\cap B_i).
+    \]
+    </div>
+    <p>Como $\mathbb{P}(B_i)&gt;0$ para cada $i\in I$, la regla del producto da $\mathbb{P}(A\cap B_i)=\mathbb{P}(A\mid B_i)\,\mathbb{P}(B_i)$ en cada sumando. Sustituyendo en la suma anterior se obtiene la identidad anunciada. $\square$</p>
+  </div>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Particiones con bloques de probabilidad nula.</b></p>
+  <p>Si en una partición medible $(B_i)_{i\in I}$ existen bloques con $\mathbb{P}(B_i)=0$, entonces para dichos índices se tiene $0\leq\mathbb{P}(A\cap B_i)\leq\mathbb{P}(B_i)=0$, por lo que $\mathbb{P}(A\cap B_i)=0$. En ese caso, la fórmula de probabilidad total sigue siendo válida restringiendo la suma al subconjunto de índices $I_+=\{i\in I:\mathbb{P}(B_i)&gt;0\}$:</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A)=\sum_{i\in I_+}\mathbb{P}(A\mid B_i)\,\mathbb{P}(B_i).
+  \]
+  </div>
+</div>
+
+<div class="teorema-box" id="teorema-bayes">
+  <h1 class="number-title-practica">Teorema (<b>Teorema de Bayes.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $(B_i)_{i\in I}$ una partición finita o numerable de $\Omega$ tal que $B_i\in\mathcal{F}$ y $\mathbb{P}(B_i)&gt;0$ para todo $i\in I$. Sea $A\in\mathcal{F}$ un evento con $\mathbb{P}(A)&gt;0$. Entonces, para cada $k\in I$, se cumple</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(B_k\mid A)=\frac{\mathbb{P}(A\mid B_k)\,\mathbb{P}(B_k)}{\sum_{i\in I}\mathbb{P}(A\mid B_i)\,\mathbb{P}(B_i)}.
+  \]
+  </div>
+  <button aria-controls="resp-cond-04" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-04" class="resp-box">
+    <p>Como $\mathbb{P}(A)&gt;0$ y $\mathbb{P}(B_k)&gt;0$, la definición de probabilidad condicional y la regla del producto implican</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(B_k\mid A)
+      =\frac{\mathbb{P}(A\cap B_k)}{\mathbb{P}(A)}
+      =\frac{\mathbb{P}(A\mid B_k)\,\mathbb{P}(B_k)}{\mathbb{P}(A)}.
+    \]
+    </div>
+    <p>Al desarrollar el denominador $\mathbb{P}(A)$ mediante el teorema de probabilidad total (que garantiza además que dicho denominador es estrictamente positivo) se obtiene la fórmula de Bayes. $\square$</p>
+  </div>
+</div>
+
+<h1 class="page-subtitle">Independencia de eventos y familias de eventos</h1>
+
+<div class="definicion-box" id="independencia-dos-eventos">
+  <h1 class="number-title-practica">Definición (<b>Independencia de dos eventos.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sean $A,B\in\mathcal{F}$ dos eventos. Se dice que $A$ y $B$ son <b>independientes</b>, y se escribe $A\perp B$, si</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B).
+  \]
+  </div>
+  <p>Cuando esta igualdad no se cumple, es decir, si $\mathbb{P}(A\cap B)\neq\mathbb{P}(A)\,\mathbb{P}(B)$, se dice que $A$ y $B$ son <b>dependientes</b>.</p>
+</div>
+
+<div class="teorema-box" id="independencia-condicional">
+  <h1 class="number-title-practica">Proposición (<b>Caracterización mediante probabilidad condicional.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sean $A,B\in\mathcal{F}$ eventos tales que $\mathbb{P}(B)&gt;0$. Entonces</p>
+  <div style="overflow-x: auto;">
+  \[
+    A\perp B \iff \mathbb{P}(A\mid B)=\mathbb{P}(A).
+  \]
+  </div>
+  <button aria-controls="resp-cond-05" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-05" class="resp-box">
+    <p>Dado que $\mathbb{P}(B)&gt;0$, multiplicando ambos miembros de $\mathbb{P}(A\mid B)=\mathbb{P}(A)$ por $\mathbb{P}(B)$ se obtiene la equivalencia</p>
+    <div style="overflow-x: auto;">
+    \[
+      \frac{\mathbb{P}(A\cap B)}{\mathbb{P}(B)}=\mathbb{P}(A)
+      \iff \mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B). \quad\square
+    \]
+    </div>
+  </div>
+</div>
+
+<div class="observacion-box">
+  <h2 class="title-observacion">Observación</h2>
+  <p><b>Independencia frente a exclusión mutua y eventos extremos.</b></p>
+  <ul>
+    <li>La definición $\mathbb{P}(A\cap B)=\mathbb{P}(A)\,\mathbb{P}(B)$ no exige que $\mathbb{P}(A)&gt;0$ ni $\mathbb{P}(B)&gt;0$. Todo evento nulo $N\in\mathcal{F}$ ($\mathbb{P}(N)=0$) y todo evento casi seguro $C\in\mathcal{F}$ ($\mathbb{P}(C)=1$) es independiente de cualquier evento $A\in\mathcal{F}$: en el primer caso, $0\leq\mathbb{P}(A\cap N)\leq\mathbb{P}(N)=0=\mathbb{P}(A)\mathbb{P}(N)$; en el segundo, $\mathbb{P}(A\setminus C)\leq\mathbb{P}(C^c)=0$, luego $\mathbb{P}(A\cap C)=\mathbb{P}(A)=\mathbb{P}(A)\mathbb{P}(C)$.</li>
+    <li>La independencia depende de la medida $\mathbb{P}$, mientras que ser disjuntos ($A\cap B=\emptyset$) es una propiedad puramente conjuntista. Si $A,B\in\mathcal{F}$ son disjuntos y $\mathbb{P}(A)&gt;0$, $\mathbb{P}(B)&gt;0$, entonces nunca pueden ser independientes, pues $\mathbb{P}(A\cap B)=0&lt;\mathbb{P}(A)\,\mathbb{P}(B)$.</li>
+  </ul>
+</div>
+
+<div class="teorema-box" id="independencia-complementos">
+  <h1 class="number-title-practica">Proposición (<b>Independencia bajo complementos.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sean $A,B\in\mathcal{F}$. Si $A\perp B$, entonces también se cumplen:</p>
+  <ol>
+    <li>$A\perp B^c$,</li>
+    <li>$A^c\perp B$,</li>
+    <li>$A^c\perp B^c$.</li>
+  </ol>
+  <p>En consecuencia, las cuatro condiciones $A\perp B$, $A\perp B^c$, $A^c\perp B$ y $A^c\perp B^c$ son equivalentes entre sí.</p>
+  <button aria-controls="resp-cond-06" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-06" class="resp-box">
+    <p>Supongamos que $A\perp B$. Como $A=(A\cap B)\cup(A\cap B^c)$ es una unión disjunta de eventos en $\mathcal{F}$, se tiene</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(A\cap B^c)
+      =\mathbb{P}(A)-\mathbb{P}(A\cap B)
+      =\mathbb{P}(A)-\mathbb{P}(A)\,\mathbb{P}(B)
+      =\mathbb{P}(A)(1-\mathbb{P}(B))
+      =\mathbb{P}(A)\,\mathbb{P}(B^c),
+    \]
+    </div>
+    <p>lo que prueba $A\perp B^c$. Por simetría de la relación $\perp$, intercambiar los papeles de $A$ y $B$ en el argumento anterior demuestra $A^c\perp B$. Finalmente, aplicando el primer inciso al par independiente $(A^c,B)$ se obtiene $A^c\perp B^c$. La equivalencia mutua se sigue aplicando los mismos pasos a $(A^c)^c=A$ y $(B^c)^c=B$. $\square$</p>
+  </div>
+</div>
+
+<div class="definicion-box" id="independencia-finita">
+  <h1 class="number-title-practica">Definición (<b>Independencia dos a dos e independencia mutua.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad, $n\in\mathbb{N}$ con $n\geq2$, y sean $A_1,\ldots,A_n\in\mathcal{F}$ eventos.</p>
+  <ol>
+    <li>Se dice que $A_1,\ldots,A_n$ son <b>independientes dos a dos</b> (o <b>por pares</b>) si $A_i\perp A_j$ para cualesquiera $i,j\in\{1,\ldots,n\}$ con $i\neq j$, es decir,
+      <div style="overflow-x: auto;">
+      \[
+        \mathbb{P}(A_i\cap A_j)=\mathbb{P}(A_i)\,\mathbb{P}(A_j)\qquad\text{siempre que }i\neq j.
+      \]
+      </div>
+    </li>
+    <li>Se dice que $A_1,\ldots,A_n$ son <b>mutuamente independientes</b> (o simplemente <b>independientes</b>) si para todo subconjunto no vacío $J\subseteq\{1,\ldots,n\}$ se cumple
+      <div style="overflow-x: auto;">
+      \[
+        \mathbb{P}\!\left(\bigcap_{j\in J}A_j\right)=\prod_{j\in J}\mathbb{P}(A_j).
+      \]
+      </div>
+      Equivalentemente, para cada $k\in\{2,\ldots,n\}$ y cualesquiera índices $1\leq i_1&lt;i_2&lt;\cdots&lt;i_k\leq n$, se cumple $\mathbb{P}(A_{i_1}\cap\cdots\cap A_{i_k})=\mathbb{P}(A_{i_1})\cdots\mathbb{P}(A_{i_k})$.
+    </li>
+  </ol>
+</div>
+
+<div class="ejemplo-box" id="ejemplo-bernstein">
+  <h1 class="number-title-practica">Ejemplo</h1>
+  <p><b>Independencia dos a dos no implica independencia mutua (ejemplo de Bernstein).</b></p>
+  <p>Consideremos $\Omega=\{1,2,3,4\}$ con $\mathcal{F}=\mathcal{P}(\Omega)$ y la medida uniforme $\mathbb{P}(\{\omega\})=1/4$ para cada $\omega\in\Omega$. Definamos los eventos</p>
+  <div style="overflow-x: auto;">
+  \[
+    A_1=\{1,2\},\qquad A_2=\{1,3\},\qquad A_3=\{1,4\}.
+  \]
+  </div>
+  <p>Cada evento tiene probabilidad $\mathbb{P}(A_i)=1/2$, y las intersecciones dos a dos son $A_1\cap A_2=A_1\cap A_3=A_2\cap A_3=\{1\}$, de modo que</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A_i\cap A_j)=\frac{1}{4}=\mathbb{P}(A_i)\,\mathbb{P}(A_j)\qquad\text{para todo }i\neq j.
+  \]
+  </div>
+  <p>Así, $A_1,A_2,A_3$ son independientes dos a dos. Sin embargo, $A_1\cap A_2\cap A_3=\{1\}$, por lo que</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}(A_1\cap A_2\cap A_3)=\frac{1}{4}\neq\frac{1}{8}=\mathbb{P}(A_1)\,\mathbb{P}(A_2)\,\mathbb{P}(A_3).
+  \]
+  </div>
+  <p>Por tanto, la familia no es mutuamente independiente. Para $n$ eventos, la independencia mutua exige $2^n-n-1$ ecuaciones (una por cada subconjunto $J$ con $|J|\geq2$), mientras que la independencia dos a dos solo impone $\binom{n}{2}$ condiciones.</p>
+</div>
+
+<div class="teorema-box" id="independencia-complementos-mutua">
+  <h1 class="number-title-practica">Proposición (<b>Invariancia bajo complementos en familias mutuamente independientes.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sean $A_1,\ldots,A_n\in\mathcal{F}$ eventos mutuamente independientes. Para cada $i\in\{1,\ldots,n\}$, sea $B_i\in\{A_i,A_i^c\}$. Entonces $B_1,\ldots,B_n$ también son eventos mutuamente independientes.</p>
+  <button aria-controls="resp-cond-07" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-07" class="resp-box">
+    <p>Basta demostrar que si se reemplaza un único evento $A_{i_0}$ por $A_{i_0}^c$, los $n$ eventos resultantes siguen siendo mutuamente independientes; el caso general se obtiene aplicando este paso sucesivamente a cada índice en el que $B_i=A_i^c$.</p>
+    <p>Sin pérdida de generalidad, supongamos $i_0=1$ y tomemos un subconjunto no vacío $J\subseteq\{1,\ldots,n\}$. Si $1\notin J$, la igualdad $\mathbb{P}\!\left(\bigcap_{j\in J}A_j\right)=\prod_{j\in J}\mathbb{P}(A_j)$ vale por hipótesis. Si $J=\{1\}$, la identidad $\mathbb{P}(A_1^c)=\mathbb{P}(A_1^c)$ es trivial. Si $J=\{1\}\cup K$ con $K\subseteq\{2,\ldots,n\}$ no vacío, sea $E=\bigcap_{j\in K}A_j$. Por la independencia mutua de $A_1,\ldots,A_n$, se tiene</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}(A_1\cap E)=\mathbb{P}\!\left(\bigcap_{j\in J}A_j\right)=\mathbb{P}(A_1)\prod_{j\in K}\mathbb{P}(A_j)=\mathbb{P}(A_1)\,\mathbb{P}(E),
+    \]
+    </div>
+    <p>es decir, $A_1\perp E$. Por la proposición de independencia bajo complementos, $A_1^c\perp E$, de modo que</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}\!\left(A_1^c\cap\bigcap_{j\in K}A_j\right)
+      =\mathbb{P}(A_1^c\cap E)
+      =\mathbb{P}(A_1^c)\,\mathbb{P}(E)
+      =\mathbb{P}(A_1^c)\prod_{j\in K}\mathbb{P}(A_j). \quad\square
+    \]
+    </div>
+  </div>
+</div>
+
+<div class="definicion-box" id="independencia-familia-arbitraria">
+  <h1 class="number-title-practica">Definición (<b>Independencia de una familia arbitraria de eventos.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $(A_i)_{i\in I}$ una familia arbitraria (finita, numerable o no numerable) de eventos en $\mathcal{F}$. Se dice que $(A_i)_{i\in I}$ es una familia de eventos <b>mutuamente independientes</b> si toda subfamilia finita no vacía es mutuamente independiente; esto es, para todo subconjunto finito no vacío $J\subseteq I$, se cumple</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}\!\left(\bigcap_{j\in J}A_j\right)=\prod_{j\in J}\mathbb{P}(A_j).
+  \]
+  </div>
+</div>
+
+<div class="definicion-box" id="independencia-clases">
+  <h1 class="number-title-practica">Definición (<b>Independencia de familias de eventos y $\sigma$-álgebras.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $(\mathcal{C}_i)_{i\in I}$ una familia de subcolecciones de eventos, con $\mathcal{C}_i\subseteq\mathcal{F}$ para cada $i\in I$. Se dice que las colecciones $(\mathcal{C}_i)_{i\in I}$ son <b>independientes</b> si para cualquier subconjunto finito no vacío $J\subseteq I$ y cualquier elección de eventos $C_j\in\mathcal{C}_j$ ($j\in J$), los eventos $(C_j)_{j\in J}$ son mutuamente independientes, es decir,</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}\!\left(\bigcap_{j\in J}C_j\right)=\prod_{j\in J}\mathbb{P}(C_j).
+  \]
+  </div>
+  <p>En particular, dos sub-$\sigma$-álgebras $\mathcal{G}_1,\mathcal{G}_2\subseteq\mathcal{F}$ son <b>independientes</b> si $G_1\perp G_2$ para todo $G_1\in\mathcal{G}_1$ y todo $G_2\in\mathcal{G}_2$.</p>
+</div>
+
+<div class="teorema-box" id="criterio-pi-sistemas-independencia">
+  <h1 class="number-title-practica">Teorema (<b>Criterio de independencia mediante $\pi$-sistemas.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sean $\mathcal{C}_1,\mathcal{C}_2\subseteq\mathcal{F}$ dos $\pi$-sistemas. Si $\mathcal{C}_1$ y $\mathcal{C}_2$ son independientes, entonces las $\sigma$-álgebras generadas $\sigma(\mathcal{C}_1)$ y $\sigma(\mathcal{C}_2)$ también son independientes.</p>
+  <button aria-controls="resp-cond-08" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-08" class="resp-box">
+    <p>Fijemos un evento $C_1\in\mathcal{C}_1$ y definamos la familia</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathcal{L}_{C_1}=\{B\in\mathcal{F}:\mathbb{P}(C_1\cap B)=\mathbb{P}(C_1)\,\mathbb{P}(B)\}.
+    \]
+    </div>
+    <p>Verificamos que $\mathcal{L}_{C_1}$ es un $\lambda$-sistema:</p>
+    <ul>
+      <li>$\Omega\in\mathcal{L}_{C_1}$, ya que $\mathbb{P}(C_1\cap\Omega)=\mathbb{P}(C_1)=\mathbb{P}(C_1)\,\mathbb{P}(\Omega)$.</li>
+      <li>Si $A,B\in\mathcal{L}_{C_1}$ con $A\subseteq B$, entonces $C_1\cap(B\setminus A)=(C_1\cap B)\setminus(C_1\cap A)$ con $C_1\cap A\subseteq C_1\cap B$, de donde
+        <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}(C_1\cap(B\setminus A))
+          =\mathbb{P}(C_1\cap B)-\mathbb{P}(C_1\cap A)
+          =\mathbb{P}(C_1)(\mathbb{P}(B)-\mathbb{P}(A))
+          =\mathbb{P}(C_1)\,\mathbb{P}(B\setminus A),
+        \]
+        </div>
+        por lo que $B\setminus A\in\mathcal{L}_{C_1}$.
+      </li>
+      <li>Si $(B_n)_{n\geq1}$ es una sucesión creciente en $\mathcal{L}_{C_1}$ con $B_n\uparrow B$, entonces $C_1\cap B_n\uparrow C_1\cap B$ y, por continuidad desde abajo,
+        <div style="overflow-x: auto;">
+        \[
+          \mathbb{P}(C_1\cap B)
+          =\lim_{n\to\infty}\mathbb{P}(C_1\cap B_n)
+          =\lim_{n\to\infty}\mathbb{P}(C_1)\,\mathbb{P}(B_n)
+          =\mathbb{P}(C_1)\,\mathbb{P}(B),
+        \]
+        </div>
+        luego $B\in\mathcal{L}_{C_1}$.
+      </li>
+    </ul>
+    <p>Por hipótesis, $\mathcal{C}_2\subseteq\mathcal{L}_{C_1}$. Como $\mathcal{C}_2$ es un $\pi$-sistema, el teorema de Dynkin implica $\sigma(\mathcal{C}_2)\subseteq\mathcal{L}_{C_1}$. Es decir, $\mathbb{P}(C_1\cap G_2)=\mathbb{P}(C_1)\,\mathbb{P}(G_2)$ para todo $C_1\in\mathcal{C}_1$ y todo $G_2\in\sigma(\mathcal{C}_2)$.</p>
+    <p>Ahora fijemos $G_2\in\sigma(\mathcal{C}_2)$ y consideremos</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathcal{L}'_{G_2}=\{A\in\mathcal{F}:\mathbb{P}(A\cap G_2)=\mathbb{P}(A)\,\mathbb{P}(G_2)\}.
+    \]
+    </div>
+    <p>Exactamente el mismo razonamiento muestra que $\mathcal{L}'_{G_2}$ es un $\lambda$-sistema que contiene al $\pi$-sistema $\mathcal{C}_1$. Aplicando nuevamente el teorema de Dynkin concluimos que $\sigma(\mathcal{C}_1)\subseteq\mathcal{L}'_{G_2}$, lo que significa que $G_1\perp G_2$ para cualesquiera $G_1\in\sigma(\mathcal{C}_1)$ y $G_2\in\sigma(\mathcal{C}_2)$. $\square$</p>
+  </div>
+</div>
+
+<div class="teorema-box" id="segundo-borel-cantelli">
+  <h1 class="number-title-practica">Teorema (<b>Segundo lema de Borel-Cantelli.</b>)</h1>
+  <p>Sea $(\Omega,\mathcal{F},\mathbb{P})$ un espacio de probabilidad y sea $(A_n)_{n\geq1}$ una sucesión de eventos en $\mathcal{F}$ mutuamente independientes. Si</p>
+  <div style="overflow-x: auto;">
+  \[
+    \sum_{n=1}^{\infty}\mathbb{P}(A_n)=\infty,
+  \]
+  </div>
+  <p>entonces</p>
+  <div style="overflow-x: auto;">
+  \[
+    \mathbb{P}\!\left(\limsup_{n\to\infty}A_n\right)=1.
+  \]
+  </div>
+  <p>Es decir, cuando los eventos son mutuamente independientes y la suma de sus probabilidades diverge, ocurre una cantidad infinita de ellos casi seguramente.</p>
+  <button aria-controls="resp-cond-09" class="respButton" type="button">Demostración</button>
+  <div id="resp-cond-09" class="resp-box">
+    <p>Bastará probar que $\mathbb{P}\!\left((\limsup_{n\to\infty}A_n)^c\right)=0$. Por la relación entre los complementos de los conjuntos límite, se tiene</p>
+    <div style="overflow-x: auto;">
+    \[
+      \left(\limsup_{n\to\infty}A_n\right)^c
+      =\liminf_{n\to\infty}A_n^c
+      =\bigcup_{m=1}^{\infty}\bigcap_{n=m}^{\infty}A_n^c.
+    \]
+    </div>
+    <p>Por la desigualdad de Boole, es suficiente demostrar que $\mathbb{P}\!\left(\bigcap_{n=m}^{\infty}A_n^c\right)=0$ para cada $m\in\mathbb{N}$ fijo. Para todo entero $N\geq m$, se cumple la inclusión $\bigcap_{n=m}^{\infty}A_n^c\subseteq\bigcap_{n=m}^{N}A_n^c$. Por monotonía de $\mathbb{P}$ y por la independencia mutua de la sucesión $(A_n^c)_{n\geq1}$, obtenemos</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}\!\left(\bigcap_{n=m}^{\infty}A_n^c\right)
+      \leq\mathbb{P}\!\left(\bigcap_{n=m}^{N}A_n^c\right)
+      =\prod_{n=m}^{N}\mathbb{P}(A_n^c)
+      =\prod_{n=m}^{N}(1-\mathbb{P}(A_n)).
+    \]
+    </div>
+    <p>Utilizando la desigualdad elemental $1-x\leq e^{-x}$ válida para todo $x\in\mathbb{R}$, acotamos el producto mediante</p>
+    <div style="overflow-x: auto;">
+    \[
+      0\leq\mathbb{P}\!\left(\bigcap_{n=m}^{\infty}A_n^c\right)
+      \leq\prod_{n=m}^{N}e^{-\mathbb{P}(A_n)}
+      =\exp\!\left(-\sum_{n=m}^{N}\mathbb{P}(A_n)\right).
+    \]
+    </div>
+    <p>Como la serie $\sum_{n=1}^{\infty}\mathbb{P}(A_n)$ diverge a $+\infty$, cualquiera de sus colas también diverge: $\lim_{N\to\infty}\sum_{n=m}^{N}\mathbb{P}(A_n)=+\infty$. Al tomar límite cuando $N\to\infty$ en la desigualdad anterior, resulta</p>
+    <div style="overflow-x: auto;">
+    \[
+      \mathbb{P}\!\left(\bigcap_{n=m}^{\infty}A_n^c\right)=0
+      \qquad\text{para todo }m\geq1.
+    \]
+    </div>
+    <p>Finalmente, por subaditividad numerable,</p>
+    <div style="overflow-x: auto;">
+    \[
+      0\leq\mathbb{P}\!\left(\left(\limsup_{n\to\infty}A_n\right)^c\right)
+      \leq\sum_{m=1}^{\infty}\mathbb{P}\!\left(\bigcap_{n=m}^{\infty}A_n^c\right)=0,
+    \]
+    </div>
+    <p>de donde $\mathbb{P}\!\left(\limsup_{n\to\infty}A_n\right)=1-\mathbb{P}\!\left((\limsup_{n\to\infty}A_n)^c\right)=1$. $\square$</p>
+  </div>
+</div>
+
+</article>
