@@ -994,8 +994,6 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   padding: 25px;
   margin: 40px auto;
   text-align: justify;
-  font-size: 0.98rem;
-  line-height: 1.65;
   width: 90%;
   box-sizing: border-box;
   max-width: 100%;
@@ -1038,8 +1036,6 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   color: #243e37;
   box-shadow: 0 4px 10px rgba(53, 94, 81, 0.08);
   font-family: inherit;
-  font-size: 0.98rem;
-  line-height: 1.65;
   text-align: justify;
   overflow-wrap: break-word;
 }
@@ -1931,3 +1927,27 @@ hr{
     width: 95%;
     margin: 30px auto; /* Espacio arriba y abajo de la línea */
   }
+
+/* ================================================================
+   TEXTO DE LOS EJERCICIOS: TAMAÑO COMÚN PARA AMBOS TIPOS DE CAJA
+   ================================================================ */
+
+.ejercicio-box,
+.ejercicio-box-new {
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+/* Los párrafos y las listas heredan el tamaño de su caja.
+   Esta regla no modifica los títulos ni los tamaños internos de MathJax. */
+.ejercicio-box p,
+.ejercicio-box ol,
+.ejercicio-box ul,
+.ejercicio-box li,
+.ejercicio-box-new p,
+.ejercicio-box-new ol,
+.ejercicio-box-new ul,
+.ejercicio-box-new li {
+  font-size: inherit;
+  line-height: inherit;
+}
