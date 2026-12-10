@@ -33,101 +33,21 @@
 
     
     <!-- This part restart counter of cards to start at n+1 -->
-    <style>
-      /* body.number-title
-      {
-      counter-reset: temaCounter 1 subsectioncounter ;
-      } */
-      body.fondo-body{
-        counter-reset: temaCounter 3 sectionCounter;
-      }
-
-      /* h1.page-number-title
-      {
-      counter-reset: sectionCounter 0;
-      }  */
-
-      h1.tema-number-title
-          {
-          counter-reset: sectionCounter 0;
-          } 
-
-      h1.number-title
-      {
-      counter-reset: subsectionCounter;
-      /* counter-reset: subsectionCounter; */
-      }
-
-    
-      /* Estilo y numeración independiente de los ejercicios nuevos. */
-/* Agregar al final de style.css. Numeración propia de los ejercicios nuevos. */
-/* El contador se inicia en la raíz para respetar los counter-reset del body. */
-:root {
-  counter-reset: ejercicioNuevoCounter 0;
-}
-
-.ejercicio-box-new {
-  box-sizing: border-box;
-  width: 90%;
-  max-width: 100%;
-  margin: 40px auto;
-  padding: 25px;
-  border: 1px solid #c6ddd6;
-  border-left: 5px solid #79a99b;
-  border-radius: 20px;
-  background-color: #f2f9f6;
-  color: #243e37;
-  box-shadow: 0 4px 10px rgba(53, 94, 81, 0.08);
-  font-family: inherit;
-  font-size: 95%;
-  line-height: 1.65;
-  text-align: justify;
-  overflow-wrap: break-word;
-}
-
-.ejercicio-box-new > h1.number-title-practica {
-  margin: 0 0 18px;
-  padding: 0;
-  color: #386b5a;
-  font-family: 'Hina Mincho', serif;
-  font-size: 160%;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-}
-
-.ejercicio-box-new li + li {
-  margin-top: 0.55em;
-}
-
-.ejercicio-box-new mjx-container[display="true"] {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-@media (max-width: 600px) {
-  .ejercicio-box-new {
-    width: 94%;
-    padding: 18px;
-    text-align: left;
+<style>
+  /* Numeración correspondiente al segundo parcial. */
+  body.fondo-body {
+    counter-reset: temaCounter 3 sectionCounter 0;
   }
-}
 
-@media print {
-  .ejercicio-box-new {
-    box-shadow: none;
+  h1.tema-number-title {
+    counter-reset: sectionCounter 0;
   }
-}
 
-/* Esta regla sustituye el contador general únicamente en las cajas nuevas. */
-.ejercicio-box-new > h1.number-title-practica::after {
-  counter-increment: ejercicioNuevoCounter;
-  content: " N." counter(ejercicioNuevoCounter) ".";
-}
-
-
+  h1.number-title {
+    counter-reset: subsectionCounter 0;
+  }
 </style>
+
 
 
   
