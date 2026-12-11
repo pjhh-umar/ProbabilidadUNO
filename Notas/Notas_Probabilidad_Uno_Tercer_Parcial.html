@@ -3235,7 +3235,7 @@ p_1=p_2=p_3=p_4=p_5=\frac1{10},\qquad p_6=\frac12.
 <div class="observacion-box" id="nota-mazo-estandar">
   <h2 class="title-observacion">Observación</h2>
   <p><b>Estructura combinatoria de un mazo estándar de $52$ cartas (baraja inglesa).</b></p>
-  <p>En numerosos problemas clásicos de probabilidad discreta se utiliza un <b>mazo estándar de $52$ cartas</b> (sin comodines). Para formalizar su estructura, consideremos el conjunto de los $13$ valores o denominaciones y el conjunto de los $4$ palos:</p>
+  <p>Un <b>mazo estándar de $52$ cartas</b> (sin comodines) se describe mediante dos conjuntos: el de los $13$ <em>valores</em> (o denominaciones) y el de los $4$ <em>palos</em>:</p>
   <div style="overflow-x: auto;">
   \[
     \mathcal{V}=\{\mathrm{A},2,3,4,5,6,7,8,9,10,\mathrm{J},\mathrm{Q},\mathrm{K}\},
@@ -3243,16 +3243,16 @@ p_1=p_2=p_3=p_4=p_5=\frac1{10},\qquad p_6=\frac12.
     \mathcal{S}=\{\heartsuit,\diamondsuit,\clubsuit,\spadesuit\},
   \]
   </div>
-  <p>donde $\mathrm{A}$ denota el <em>as</em>, los símbolos $\mathrm{J},\mathrm{Q},\mathrm{K}$ representan las tres <em>figuras</em> o cartas de corte (<em>jota</em>, <em>reina</em> y <em>rey</em>), y los cuatro palos corresponden a <em>corazones</em> ($\heartsuit$), <em>diamantes</em> ($\diamondsuit$), <em>tréboles</em> ($\clubsuit$) y <em>picas</em> ($\spadesuit$). El conjunto total de cartas del mazo se identifica con el producto cartesiano</p>
+  <p>donde $\mathrm{A}$ es el <em>as</em>; $\mathrm{J}$, $\mathrm{Q}$ y $\mathrm{K}$ son las tres <em>figuras</em> (<em>jota</em>, <em>reina</em> y <em>rey</em>); y los palos corresponden a <em>corazones</em> ($\heartsuit$), <em>diamantes</em> ($\diamondsuit$), <em>tréboles</em> ($\clubsuit$) y <em>picas</em> ($\spadesuit$). Cada carta queda determinada por su valor y su palo, por lo que el mazo completo se identifica con el producto cartesiano</p>
   <div style="overflow-x: auto;">
   \[
     \mathcal{M}=\mathcal{V}\times\mathcal{S},
   \]
   </div>
-  <p>cuya cardinalidad es $|\mathcal{M}|=|\mathcal{V}|\cdot|\mathcal{S}|=13\cdot 4=52$. Este conjunto admite las siguientes particiones naturales:</p>
+  <p>con cardinalidad $|\mathcal{M}|=|\mathcal{V}|\cdot|\mathcal{S}|=13\cdot 4=52$. El conjunto $\mathcal{M}$ admite tres particiones naturales:</p>
   <ul>
-    <li><b>Partición por palo:</b> Los $4$ subconjuntos $\mathcal{M}_s=\mathcal{V}\times\{s\}$ ($s\in\mathcal{S}$) son disjuntos dos a dos, cubren $\mathcal{M}$ y cada uno consta de $|\mathcal{M}_s|=13$ cartas.</li>
-    <li><b>Partición por color:</b> Los corazones y los diamantes constituyen las <b>cartas rojas</b>, mientras que los tréboles y las picas constituyen las <b>cartas negras</b>:
+    <li><b>Por palo:</b> Para cada $s\in\mathcal{S}$, el conjunto $\mathcal{M}_s=\mathcal{V}\times\{s\}$ reúne las $13$ cartas de ese palo ($|\mathcal{M}_s|=13$). Los cuatro conjuntos $\mathcal{M}_{\heartsuit}$, $\mathcal{M}_{\diamondsuit}$, $\mathcal{M}_{\clubsuit}$ y $\mathcal{M}_{\spadesuit}$ son disjuntos dos a dos y su unión es $\mathcal{M}$.</li>
+    <li><b>Por color:</b> Los corazones y los diamantes forman las <b>cartas rojas</b>, mientras que los tréboles y las picas forman las <b>cartas negras</b>:
       <div style="overflow-x: auto;">
       \[
         \mathcal{M}_{\mathrm{rojas}}=\mathcal{V}\times\{\heartsuit,\diamondsuit\},
@@ -3260,11 +3260,11 @@ p_1=p_2=p_3=p_4=p_5=\frac1{10},\qquad p_6=\frac12.
         \mathcal{M}_{\mathrm{negras}}=\mathcal{V}\times\{\clubsuit,\spadesuit\}.
       \]
       </div>
-      Ambos conjuntos son disjuntos, su unión es $\mathcal{M}$ y cada uno tiene cardinalidad $|\mathcal{M}_{\mathrm{rojas}}|=|\mathcal{M}_{\mathrm{negras}}|=26$. En particular, todo subconjunto de un palo rojo está contenido en el conjunto de cartas rojas (por ejemplo, $\mathcal{M}_{\heartsuit}\subset\mathcal{M}_{\mathrm{rojas}}$).
+      Ambos subconjuntos son disjuntos, cubren $\mathcal{M}$ y tienen $|\mathcal{M}_{\mathrm{rojas}}|=|\mathcal{M}_{\mathrm{negras}}|=26$ cartas cada uno. En particular, cada palo está contenido en su color correspondiente (por ejemplo, $\mathcal{M}_{\heartsuit}\subset\mathcal{M}_{\mathrm{rojas}}$).
     </li>
-    <li><b>Partición por denominación:</b> Para cada valor $v\in\mathcal{V}$, el subconjunto $\mathcal{M}_v=\{v\}\times\mathcal{S}$ contiene exactamente $|\mathcal{M}_v|=4$ cartas (una de cada palo). Así, en el mazo hay $4$ ases, $36$ cartas numéricas ($\{2,\ldots,10\}\times\mathcal{S}$) y $12$ figuras ($\{\mathrm{J},\mathrm{Q},\mathrm{K}\}\times\mathcal{S}$).</li>
+    <li><b>Por valor:</b> Para cada $v\in\mathcal{V}$, el conjunto $\mathcal{M}_v=\{v\}\times\mathcal{S}$ contiene las $4$ cartas con ese valor, una por cada palo ($|\mathcal{M}_v|=4$). De este modo, el mazo consta de $4$ ases, $36$ cartas numéricas ($\{2,\ldots,10\}\times\mathcal{S}$) y $12$ figuras ($\{\mathrm{J},\mathrm{Q},\mathrm{K}\}\times\mathcal{S}$).</li>
   </ul>
-  <p><b>Convención de aleatoriedad:</b> Cuando se indica que el mazo se baraja bien y se extrae una carta al azar, se modela el experimento mediante la medida de probabilidad uniforme sobre $\mathcal{M}$ (asignando probabilidad $1/52$ a cada carta); si se realizan $k$ extracciones sucesivas sin reemplazo, el espacio muestral correspondiente es el conjunto de las $k$-tuplas ordenadas de cartas distintas en $\mathcal{M}$, dotado de la medida uniforme.</p>
+  <p><b>Convención de aleatoriedad:</b> Al indicar que el mazo está bien barajado y se extrae una carta al azar, se asume la probabilidad uniforme sobre $\mathcal{M}$ (cada carta tiene probabilidad $1/52$). Si se realizan $k$ extracciones sucesivas sin reemplazo ($1\le k\le 52$), el espacio muestral consiste en todas las $k$-tuplas ordenadas de cartas distintas de $\mathcal{M}$, igualmente equiprobables.</p>
 </div>
 
 <div class="ejercicio-box" id="condicional-ejercicio-dos-cartas">
