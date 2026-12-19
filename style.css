@@ -46,6 +46,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap'); /*font-family: "Nanum Pen Script", cursive;*/
 @import url('https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* ================================================================
+   TIPOGRAFÍA DE LAS CAJAS
+   Cambia --caja-texto-tamano para ajustar TODAS las cajas de las notas.
+   rem toma como referencia <html>; no acumula porcentajes al anidar cajas.
+   ================================================================ */
+:root {
+  --caja-texto-tamano: 0.98rem;
+  --caja-texto-interlineado: 1.65;
+  --caja-titulo-tamano: 1.6rem;
+
+  /* Independiente de los contadores de tema y ejercicios del body. */
+  counter-reset: ejercicioNuevoCounter 0;
+}
+
 html, body{
   margin-top: 0.25%;
   font-family: "Bitter", serif;
@@ -216,9 +230,8 @@ width: auto;
 
 .small-nav button:hover{
     background-color:#aef1c8;
-    border-radius:  10px  solid #aef1c8;
+    border-radius: 10px;
   }
-
 
 
 .title{
@@ -562,7 +575,6 @@ h1.page-number-title {
   margin: 2.25rem 0 1.25rem;
 }
 h1.page-number-title::before{
-  font-size: normal;
   counter-increment: temaCounter; 
   /* content: "§ Tema " counter(temaCounter)". " ; */
 }
@@ -646,7 +658,6 @@ h1.block-number-title{
 }
 
 h1.block-number-title::before{
-  font-size: normal;
   content: "§ Tema " counter(temaCounter)". " ;
 }
 
@@ -700,7 +711,6 @@ h1.number-title::before{
 }
 
 
-
 h2.number-title{
   font-size: 160%;
   font-weight: 600;
@@ -722,7 +732,6 @@ h2.number-title::before{
   font-family: 'Hina Mincho', serif;
   content: counter(temaCounter)"."counter(sectionCounter)"."counter(subsectionCounter)". ";
 }
-
 
 
 /* Para praticas  */
@@ -751,34 +760,6 @@ h1.page-title-practica{
   /* font-weight: 500; */
 }
 
-h1.number-title-practica{
-  font-size: 160%;
-  margin-top: -1.75%;
-  padding: 0.25%;
-  text-align: center;
-  font-weight: 800;
-  /* font-family: "Muli"; */
-  font-family: 'Hina Mincho', serif;
-  /* color: rgb(169, 90, 0); */
-  color: rgb(0, 78, 148); 
-
-  
-  /* font-size: 33px; */
-  /* color: rgb(0, 124, 191);  */
-  
-  /* color: rgb(3, 89, 165);  */
-}
-
-
-
-h1.number-title-practica::after{
-  /* font-family: "Roboto"; */
-  font-family: 'Hina Mincho', serif;  
-  counter-increment: sectionCounter;
-  content: " " counter(temaCounter)"."counter(sectionCounter) ".";
-}
-
-
 h1.title-ejercicio-resuelto{
   font-size: 160%;
   margin-top: -1.75%;
@@ -798,14 +779,12 @@ h1.title-ejercicio-resuelto{
 }
 
 
-
 h1.title-ejercicio-resuelto::after{
   /* font-family: "Roboto"; */
   font-family: 'Hina Mincho', serif;  
   counter-increment: resueltoCounter;
   content: " " counter(temaCounter)"."counter(resueltoCounter) ".";
 }
-
 
 
 h1.title-practica{
@@ -894,10 +873,6 @@ h2.title-observacion {
   padding: 0;
 }
 
-body.fondo-body .ejercicio-box > h1.number-title-practica,
-body.fondo-body .ejercicio-box-new > h1.number-title-practica {
-  font-size: 1.6rem;
-}
 /* ================================================================
    1. CONTENEDORES: UNA REGLA PARA CADA CAJA
    ================================================================ */
@@ -911,7 +886,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   border: 0px solid  rgb(218,165,32);
   margin: auto;
   margin-top: 50px;
-  font-size: 20px;
+
   width: 85%;
   box-shadow: 0px 0px 10px 0px  rgb(218,165,32);
   text-align: justify;
@@ -932,7 +907,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   border: 0px solid  rgb(218,165,32);
   margin: auto;
   margin-top: 50px;
-  font-size: 25px;
+
   width: 90%;
   box-shadow: 0px 0px 10px 0px  rgb(218,165,32);
   align-items: center;
@@ -952,7 +927,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   border: 0px solid  rgb(218,165,32);
   margin: auto;
   margin-top: 50px;
-  font-size: 21.5px;
+
   width: 85%;
   box-shadow: 0px 0px 10px 0px  rgb(218,165,32);
   display: flex;
@@ -975,7 +950,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   padding: 25px;
   margin: 40px auto;
   text-align: justify;
-  font-size: 85%;
+
   width: 90%;
   box-shadow: 0px 0px 10px 0px   rgba(167, 106, 40, 0);
   box-sizing: border-box;
@@ -1009,7 +984,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   border: 1px solid  rgb(0, 119, 255);
   margin: 40px auto;
   text-align: justify;
-  font-size: 85%;
+
   width: 90%;
   box-shadow: 0px 0px 10px 0px  rgb(0, 208, 255);
   box-sizing: border-box;
@@ -1017,11 +992,6 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   font-family: inherit;
 }
 
-
-/* El contador se inicia en la raíz para respetar los counter-reset del body. */
-:root {
-  counter-reset: ejercicioNuevoCounter 0;
-}
 
 .ejercicio-box-new {
   box-sizing: border-box;
@@ -1045,7 +1015,6 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica {
   padding: 0;
   color: #386b5a;
   font-family: 'Hina Mincho', serif;
-  font-size: 160%;
   font-weight: 800;
   line-height: 1.2;
   text-align: center;
@@ -1093,7 +1062,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   margin: 40px auto;
   text-align: justify;
-  font-size: 85%;
+
   width: 90%;
   box-sizing: border-box;
   max-width: 100%;
@@ -1111,7 +1080,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   margin: 40px auto;
   text-align: justify;
-  font-size: 95%;
+
   width: 90%;
   box-sizing: border-box;
   max-width: 100%;
@@ -1136,7 +1105,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   border-radius: 15px;
   margin: auto;
   margin-top: 10px;
-  font-size: 20px;
+
   width: 100%;
   box-sizing: border-box;
   max-width: 100%;
@@ -1150,7 +1119,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   border: 10px solid rgba(255,102,160,0.5);
   margin: 40px auto;
-  font-size: 20px;
+
   width: 90%;
   box-shadow: 10px 10px 15px  rgb( 112, 123, 124 );
   box-sizing: border-box;
@@ -1174,8 +1143,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   box-sizing: border-box;
 
   font-family: inherit;
-  font-size: 95%;
-  line-height: 1.65;
+
   text-align: justify;
 
   box-shadow: 0 5px 16px rgba(31, 59, 91, 0.12);
@@ -1190,7 +1158,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   border: 10px solid rgba(255,102,160,0.5);
   margin: 40px auto;
-  font-size: 20px;
+
   width: 90%;
   box-shadow: 10px 10px 15px  rgb( 112, 123, 124 );
   box-sizing: border-box;
@@ -1205,7 +1173,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   border: 10px solid rgba(175,122,197,0.5);
   margin: 40px auto;
-  font-size: 20px;
+
   width: 90%;
   box-shadow: 10px 10px 15px  rgb( 112, 123, 124 );
   box-sizing: border-box;
@@ -1221,7 +1189,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 25px;
   border: 10px solid rgba(175,122,197,0.5);
   margin: 40px auto;
-  font-size: 20px;
+
   width: 90%;
   box-shadow: 10px 10px 15px  rgb( 112, 123, 124 );
   box-sizing: border-box;
@@ -1240,7 +1208,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   border-right: 10px solid   rgb(218, 237, 245);
   border-left: 0px solid   rgb(218, 237, 245);
   margin: 40px auto;
-  font-size: 20px;
+
   width: 90%;
   box-shadow: 1px 1px 5px 1px  rgb(31, 147, 201);
   box-sizing: border-box;
@@ -1258,7 +1226,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   margin: auto;
   margin-bottom: 0px;
   margin-top: 0px;
-  font-size: 20px;
+
   width: 40%;
   box-shadow: 1px 1px 5px 1px  rgb(31, 147, 201);
   box-sizing: border-box;
@@ -1272,7 +1240,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   padding: 20px;
   border: 10px;
   margin: auto;
-  font-size: 20px;
+
   width: auto;
   height: auto;
   align-content: center;
@@ -1294,8 +1262,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   width: 90%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 85%;
-  line-height: 1.6;
+
   text-align: justify;
   max-width: 100%;
 }
@@ -1313,8 +1280,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
   width: 90%;
   box-sizing: border-box;
   font-family: inherit;
-  font-size: 85%;
-  line-height: 1.6;
+
   text-align: justify;
   max-width: 100%;
 }
@@ -1363,7 +1329,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
     margin: 28px auto;
     padding: 18px;
     text-align: left;
-    font-size: 100%;
+
   }
 
   .links-box {
@@ -1371,7 +1337,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
     margin: 28px auto;
     padding: 18px;
     text-align: left;
-    font-size: 100%;
+
   }
 
   .info-profesor-box {
@@ -1379,7 +1345,7 @@ body.fondo-body .ejercicio-box-new > h1.number-title-practica::after {
     margin: 28px auto;
     padding: 18px;
     text-align: left;
-    font-size: 100%;
+
   }
 
   .definicion-box {
@@ -1616,19 +1582,12 @@ font-weight: 600;
 }
 
 
-
-
-
-
-
-
 .darklightButton{
     display: block;
     border-radius: 15px;
     border: 10px black;
     font-size: 20px;
 }
-
 
 
 /*//// tables //////*/
@@ -1659,11 +1618,9 @@ font-weight: 600;
 }
 
 
-
 .nombre-funcion {
   text-align: center;
 }
-
 
 
 .nombre-funcion2 {
@@ -1792,7 +1749,6 @@ ol li {
   /* padding: 1.1px; */
   /* font-size: 100%; */
 } 
-
 
 
 .lista li::marker{
@@ -1929,25 +1885,107 @@ hr{
   }
 
 /* ================================================================
-   TEXTO DE LOS EJERCICIOS: TAMAÑO COMÚN PARA AMBOS TIPOS DE CAJA
+   TEXTO UNIFORME EN TODAS LAS CAJAS
+   No añadir font-size ni line-height a cada contenedor por separado.
+   Los ajustes de móvil conservan este mismo tamaño.
    ================================================================ */
-
+.info-box,
+.links-box,
+.info-profesor-box,
+.definicion-box,
 .ejercicio-box,
-.ejercicio-box-new {
-  font-size: 0.98rem;
-  line-height: 1.65;
+.ejercicio-resuelto-box,
+.ejercicio-box-new,
+.nota-box,
+.ejemplo-box,
+.respuesta-box,
+.resp-box,
+.prop-box,
+.teorema-box,
+.prop-box-dark,
+.quiz-box,
+.quiz-box-dark,
+.algoritmo-box,
+.pseudocodigo-box,
+.imagen-box,
+.notacion-box,
+.observacion-box,
+.respuestas-container,
+.video {
+  font-size: var(--caja-texto-tamano);
+  line-height: var(--caja-texto-interlineado);
 }
 
-/* Los párrafos y las listas heredan el tamaño de su caja.
-   Esta regla no modifica los títulos ni los tamaños internos de MathJax. */
-.ejercicio-box p,
-.ejercicio-box ol,
-.ejercicio-box ul,
-.ejercicio-box li,
-.ejercicio-box-new p,
-.ejercicio-box-new ol,
-.ejercicio-box-new ul,
-.ejercicio-box-new li {
+/* Párrafos, incisos (también anidados), tablas, pies de figura y
+   demostraciones heredan el tamaño de su caja. No se seleccionan los
+   elementos internos de MathJax: conservan las proporciones matemáticas. */
+:is(
+  .info-box,
+  .links-box,
+  .info-profesor-box,
+  .definicion-box,
+  .ejercicio-box,
+  .ejercicio-resuelto-box,
+  .ejercicio-box-new,
+  .nota-box,
+  .ejemplo-box,
+  .respuesta-box,
+  .resp-box,
+  .prop-box,
+  .teorema-box,
+  .prop-box-dark,
+  .quiz-box,
+  .quiz-box-dark,
+  .algoritmo-box,
+  .pseudocodigo-box,
+  .imagen-box,
+  .notacion-box,
+  .observacion-box,
+  .respuestas-container,
+  .video
+) :is(
+  p, ol, ul, li, dl, dt, dd, blockquote,
+  table, caption, thead, tbody, tfoot, tr, th, td,
+  figure, figcaption, details, summary, pre, code
+) {
   font-size: inherit;
   line-height: inherit;
+}
+
+/* Los títulos conservan un tamaño mayor que el texto.
+   Se respetan sus colores, fuentes y reglas de numeración. */
+:is(
+  .info-box,
+  .links-box,
+  .info-profesor-box,
+  .definicion-box,
+  .ejercicio-box,
+  .ejercicio-resuelto-box,
+  .ejercicio-box-new,
+  .nota-box,
+  .ejemplo-box,
+  .respuesta-box,
+  .resp-box,
+  .prop-box,
+  .teorema-box,
+  .prop-box-dark,
+  .quiz-box,
+  .quiz-box-dark,
+  .algoritmo-box,
+  .pseudocodigo-box,
+  .imagen-box,
+  .notacion-box,
+  .observacion-box,
+  .respuestas-container,
+  .video
+) > :is(
+  .number-title-practica,
+  .title-ejercicio-resuelto,
+  .title-practica,
+  .title-definicion,
+  .title-notacion,
+  .title-observacion
+) {
+  font-size: var(--caja-titulo-tamano);
+  line-height: 1.2;
 }
